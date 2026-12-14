@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 const MAX_MESSAGE_CHARS = 2500;
 const MAX_HISTORY = 8;
 const DEFAULT_MODEL = "gemini-4-hydrogen";
+const DEFAULT_FALLBACK_MODEL = "gemini-3.8-flash";
 const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
 const RATE_LIMIT_MAX = 12;
 
@@ -118,68 +119,104 @@ function cleanHistory(
 
 async function callGemini(
   apiKey: string,
-  model: string,
+  primaryModel: string,
+  fallbackModel: string,
   body: unknown,
 ) {
-  const endpoint =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(model) +
-    ":generateContent";
+  const models =
+    [primaryModel, fallbackModel]
+      .filter(
+        (
+          value,
+          index,
+          values,
+        ) =>
+          Boolean(value) &&
+          values.indexOf(value) ===
+            index,
+      );
 
   let lastStatus = 0;
   let lastData: any = {};
 
   for (
-    let attempt = 0;
-    attempt < 2;
-    attempt += 1
+    const currentModel
+    of models
   ) {
-    const response =
-      await fetch(
-        endpoint,
-        {
-          method:
-            "POST",
-          headers: {
-            "content-type":
-              "application/json",
-            "x-goog-api-key":
-              apiKey,
+    const endpoint =
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(currentModel) +
+      ":generateContent";
+
+    for (
+      let attempt = 0;
+      attempt < 2;
+      attempt += 1
+    ) {
+      const response =
+        await fetch(
+          endpoint,
+          {
+            method:
+              "POST",
+            headers: {
+              "content-type":
+                "application/json",
+              "x-goog-api-key":
+                apiKey,
+            },
+            body:
+              JSON.stringify(body),
           },
-          body:
-            JSON.stringify(body),
-        },
+        );
+
+      lastStatus =
+        response.status;
+
+      lastData =
+        await response
+          .json()
+          .catch(() => ({}));
+
+      if (response.ok) {
+        return {
+          data:
+            lastData,
+          model:
+            currentModel,
+        };
+      }
+
+      const retryable =
+        [429, 503, 504]
+          .includes(
+            response.status,
+          );
+
+      if (
+        !retryable ||
+        attempt === 1
+      ) {
+        break;
+      }
+
+      await new Promise(
+        (resolve) =>
+          setTimeout(
+            resolve,
+            500 + attempt * 700,
+          ),
       );
-
-    lastStatus =
-      response.status;
-
-    lastData =
-      await response
-        .json()
-        .catch(() => ({}));
-
-    if (response.ok) {
-      return lastData;
     }
 
     if (
-      ![429, 503, 504]
+      ![404, 429, 503, 504]
         .includes(
-          response.status,
-        ) ||
-      attempt === 1
+          lastStatus,
+        )
     ) {
       break;
     }
-
-    await new Promise(
-      (resolve) =>
-        setTimeout(
-          resolve,
-          500 + attempt * 700,
-        ),
-    );
   }
 
   throw new Error(
@@ -603,12 +640,21 @@ Deno.serve(
           .data ||
         [];
 
-      const model =
+      const requestedModel =
         clean(
           Deno.env.get(
             "GEMINI_MODEL",
           ) ||
           DEFAULT_MODEL,
+          120,
+        );
+
+      const fallbackModel =
+        clean(
+          Deno.env.get(
+            "GEMINI_FALLBACK_MODEL",
+          ) ||
+          DEFAULT_FALLBACK_MODEL,
           120,
         );
 
@@ -671,10 +717,15 @@ Deno.serve(
           },
         ];
 
-      const geminiData =
+      const {
+        data:
+          geminiData,
+        model,
+      } =
         await callGemini(
           geminiKey,
-          model,
+          requestedModel,
+          fallbackModel,
           {
             systemInstruction: {
               parts: [
