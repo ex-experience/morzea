@@ -58,7 +58,7 @@ window.MORZEA_CONFIG = Object.freeze({
       "https://uqvmmthvnllgllkyqguy.supabase.co",
 
     publishableKey:
-      "PASTE_SUPABASE_PUBLISHABLE_KEY"
+      "sb_publishable_lRAfVvlTvojQV30g6fe12w_7LIifL6r"
   },
 
 

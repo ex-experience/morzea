@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ PRODUCTION_ENDPOINT = f"{PROJECT_URL}/functions/v1/morzea-concierge"
 PLACEHOLDER = "PASTE_SUPABASE_PUBLISHABLE_KEY"
 KEY_ENV = "MORZEA_SUPABASE_PUBLISHABLE_KEY"
 
+
 def replace_once(text: str, old: str, new: str, label: str) -> str:
     count = text.count(old)
     if count == 0 and new in text:
@@ -25,27 +27,45 @@ def replace_once(text: str, old: str, new: str, label: str) -> str:
         )
     return text.replace(old, new, 1)
 
+
+def configured_publishable_key(config: str) -> str:
+    match = re.search(
+        r'publishableKey:\s*\n?\s*"([^"]+)"',
+        config,
+    )
+    return match.group(1).strip() if match else ""
+
+
 def main() -> None:
-    publishable_key = os.environ.get(KEY_ENV, "").strip()
-
-    if not publishable_key.startswith("sb_publishable_"):
-        raise SystemExit(
-            f"{KEY_ENV} must be set to the project's browser-safe "
-            "Supabase publishable key."
-        )
-
     config = CONFIG.read_text(encoding="utf-8-sig")
     index = INDEX.read_text(encoding="utf-8-sig")
 
     if PROJECT_URL not in config:
         raise RuntimeError("Unexpected Supabase project URL in morzea-config.js")
 
-    config = replace_once(
-        config,
-        f'"{PLACEHOLDER}"',
-        f'"{publishable_key}"',
-        "publishable key",
-    )
+    env_key = os.environ.get(KEY_ENV, "").strip()
+    file_key = configured_publishable_key(config)
+    publishable_key = env_key or file_key
+
+    if not publishable_key.startswith("sb_publishable_"):
+        raise SystemExit(
+            "A browser-safe Supabase publishable key must already be "
+            "configured in morzea-config.js or supplied through "
+            f"{KEY_ENV}."
+        )
+
+    if env_key and file_key not in {PLACEHOLDER, env_key}:
+        raise RuntimeError(
+            "Environment publishable key does not match morzea-config.js"
+        )
+
+    if PLACEHOLDER in config:
+        config = replace_once(
+            config,
+            f'"{PLACEHOLDER}"',
+            f'"{publishable_key}"',
+            "publishable key",
+        )
 
     config = replace_once(
         config,
@@ -92,7 +112,8 @@ def main() -> None:
 
     print("MORZÉA Supabase runtime cutover prepared successfully.")
     print("The publishable key was not printed.")
-    print("Next: deploy V4 + morzea-concierge, then run browser E2E before merge.")
+    print("Next: run public preflight and browser E2E before merge.")
+
 
 if __name__ == "__main__":
     main()
