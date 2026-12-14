@@ -176,10 +176,73 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "MORZÉA",
-    "url": "https://ex-experience.github.io/morzea/",
-    "inLanguage": ["en", "ar"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ex-experience.github.io/morzea/#organization",
+        "name": "MORZÉA",
+        "url": "https://ex-experience.github.io/morzea/",
+        "logo": "https://ex-experience.github.io/morzea/assets/img/morzea-icon-512.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ex-experience.github.io/morzea/#website",
+        "name": "MORZÉA",
+        "url": "https://ex-experience.github.io/morzea/",
+        "publisher": {
+          "@id": "https://ex-experience.github.io/morzea/#organization"
+        },
+        "inLanguage": ["en", "ar"]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://ex-experience.github.io/morzea/#product-01",
+        "name": "Moroccan Black Soap",
+        "sku": "01",
+        "brand": {
+          "@id": "https://ex-experience.github.io/morzea/#organization"
+        },
+        "image": "https://ex-experience.github.io/morzea/assets/img/morzea-soap-01.webp",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ex-experience.github.io/morzea/#shop",
+          "price": 110,
+          "priceCurrency": "SAR"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://ex-experience.github.io/morzea/#product-02",
+        "name": "Moroccan Kessa",
+        "sku": "02",
+        "brand": {
+          "@id": "https://ex-experience.github.io/morzea/#organization"
+        },
+        "image": "https://ex-experience.github.io/morzea/assets/img/morzea-kessa-01.webp",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ex-experience.github.io/morzea/#shop",
+          "price": 65,
+          "priceCurrency": "SAR"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://ex-experience.github.io/morzea/#product-03",
+        "name": "Argan Facial Oil",
+        "sku": "03",
+        "brand": {
+          "@id": "https://ex-experience.github.io/morzea/#organization"
+        },
+        "image": "https://ex-experience.github.io/morzea/assets/img/morzea-argan-01.webp",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ex-experience.github.io/morzea/#shop",
+          "price": 180,
+          "priceCurrency": "SAR"
+        }
+      }
+    ]
   }
   </script>
 
@@ -1177,6 +1240,7 @@
   <div
     class="modal"
     id="productModal"
+    aria-hidden="true"
   ></div>
 
 

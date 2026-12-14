@@ -264,7 +264,8 @@ const T={
 let lang=localStorage.getItem('morzea-lang')||'en',
     cart=JSON.parse(localStorage.getItem('morzea-cart')||'{}'),
     modalProductId=null,
-    modalImageIndex=0;
+    modalImageIndex=0,
+    modalPreviousFocus=null;
 
 const tr=k=>T[lang][k]||k;
 const money=n=>lang==='ar'?`${n} ريال`:`${n} SAR`;
@@ -547,13 +548,23 @@ function openCart(){
 }
 
 function closeAll(){
+ const productModal=document.querySelector('#productModal');
+
  document.querySelector('#overlay').classList.remove('open');
  document.querySelector('#drawer').classList.remove('open');
- document.querySelector('#productModal').classList.remove('open');
- document.querySelector('#productModal').classList.remove('product-modal-v4');
+ productModal.classList.remove('open');
+ productModal.classList.remove('product-modal-v4');
+ productModal.removeAttribute('aria-labelledby');
+ productModal.setAttribute('aria-hidden','true');
+
  document.body.classList.remove('lock');
  modalProductId=null;
  modalImageIndex=0;
+
+ if(modalPreviousFocus instanceof HTMLElement){
+  modalPreviousFocus.focus({preventScroll:true});
+ }
+ modalPreviousFocus=null;
 }
 
 function openProduct(id,index=0){
@@ -561,6 +572,10 @@ function openProduct(id,index=0){
        m=document.querySelector('#productModal');
 
  if(!p||!m)return;
+
+ modalPreviousFocus=document.activeElement instanceof HTMLElement
+  ? document.activeElement
+  : null;
 
  modalProductId=id;
  modalImageIndex=Math.max(0,Math.min(index,p.images.length-1));
@@ -624,6 +639,7 @@ function openProduct(id,index=0){
 
     <h2
      class="title"
+     id="productModalTitle"
      style="font-size:46px"
     >${p.name[lang]}</h2>
 
@@ -668,9 +684,21 @@ function openProduct(id,index=0){
   </div>
  `;
 
+ m.setAttribute('role','dialog');
+ m.setAttribute('aria-modal','true');
+ m.setAttribute('aria-labelledby','productModalTitle');
+ m.setAttribute('aria-hidden','false');
+
  document.querySelector('#overlay').classList.add('open');
  m.classList.add('open');
  document.body.classList.add('lock');
+
+ requestAnimationFrame(()=>{
+  const firstFocusable=m.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+  if(firstFocusable instanceof HTMLElement){
+   firstFocusable.focus({preventScroll:true});
+  }
+ });
 }
 
 function setModalImage(index){
@@ -724,7 +752,39 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelector('#overlay').onclick=closeAll;
 
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeAll();
+  const modal=document.querySelector('#productModal');
+
+  if(e.key==='Escape'){
+   closeAll();
+   return;
+  }
+
+  if(
+   e.key!=='Tab' ||
+   !modal.classList.contains('open')
+  ){
+   return;
+  }
+
+  const focusable=[...modal.querySelectorAll(
+   'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+  )].filter(el=>!el.hasAttribute('disabled') && el.getAttribute('aria-hidden')!=='true');
+
+  if(!focusable.length){
+   e.preventDefault();
+   return;
+  }
+
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+
+  if(e.shiftKey && document.activeElement===first){
+   e.preventDefault();
+   last.focus();
+  }else if(!e.shiftKey && document.activeElement===last){
+   e.preventDefault();
+   first.focus();
+  }
  });
 
  document.querySelector('#news').onsubmit=e=>{
