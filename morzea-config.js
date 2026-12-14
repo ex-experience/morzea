@@ -1,25 +1,27 @@
 /*
- * MORZÉA — Firebase + AI Public Configuration
- * ============================================
+ * MORZÉA — Public Runtime Configuration
+ * =====================================
  *
- * Firebase Web configuration is public by design.
+ * This file may contain browser-safe public configuration only.
  *
- * IMPORTANT:
- * NEVER place the OpenAI secret API key in this file.
- * OpenAI secrets will stay inside Google Apps Script.
+ * NEVER place here:
+ * - Gemini API keys
+ * - Supabase secret/service-role keys
+ * - database passwords
  */
 
 window.MORZEA_CONFIG = Object.freeze({
 
   /*
-   * FIREBASE
-   * ----------------------------------------------------------
-   * Project:
-   * ex-experience-morzea
+   * CURRENT TELEMETRY RUNTIME
+   *
+   * Firebase remains loaded until the Supabase publishable key
+   * is verified and the cutover check passes.
    */
   firebase: {
 
-    apiKey: "AIzaSyCs-gBedeVDKUs5ZxNheiQTrDsBehNbB6Y",
+    apiKey:
+      "AIzaSyCs-gBedeVDKUs5ZxNheiQTrDsBehNbB6Y",
 
     authDomain:
       "ex-experience-morzea.firebaseapp.com",
@@ -39,34 +41,43 @@ window.MORZEA_CONFIG = Object.freeze({
     measurementId:
       "G-CT98FYFHQI",
 
-    /*
-     * IMPORTANT
-     *
-     * Your Firestore database was created with:
-     *
-     * Database ID = default
-     *
-     * Therefore morzea-firebase.js will explicitly connect
-     * to this database instead of assuming (default).
-     */
     databaseId:
       "default"
   },
 
 
   /*
-   * MORZÉA AI AGENT
-   * ----------------------------------------------------------
+   * TARGET SUPABASE RUNTIME
    *
-   * We will replace the endpoint later after deploying
-   * Google Apps Script.
+   * Publishable keys are intentionally public browser keys.
+   * The placeholder prevents accidental partial cutover.
+   */
+  supabase: {
+
+    url:
+      "https://lcvogrhjvsayeztofspp.supabase.co",
+
+    publishableKey:
+      "PASTE_SUPABASE_PUBLISHABLE_KEY"
+  },
+
+
+  /*
+   * MORZÉA INTELLIGENT CONCIERGE
+   *
+   * Current endpoint remains /chat until the authenticated
+   * Supabase client is enabled in index.html.
    */
   agent: {
 
-    enabled: true,
+    enabled:
+      true,
 
     endpoint:
       "https://lcvogrhjvsayeztofspp.supabase.co/functions/v1/chat",
+
+    productionEndpoint:
+      "https://lcvogrhjvsayeztofspp.supabase.co/functions/v1/morzea-concierge",
 
     siteId:
       "morzea-web-v1",
@@ -79,19 +90,16 @@ window.MORZEA_CONFIG = Object.freeze({
   },
 
 
-  /*
-   * TELEMETRY
-   * ----------------------------------------------------------
-   */
   telemetry: {
 
-    enabled: true,
+    enabled:
+      true,
 
     collectionPrefix:
       "MORZEA",
 
     consentVersion:
-      "2026-08-29"
+      "2026-12-14"
   }
 
 });

@@ -2,9 +2,17 @@
   "use strict";
 
   const config = window.MORZEA_CONFIG?.agent || {};
+  const supabaseConfig = window.MORZEA_CONFIG?.supabase || {};
   const endpoint = String(config.endpoint || "");
-  const allowedEndpoint =
+
+  const legacyEndpoint =
     /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/chat$/.test(endpoint);
+
+  const conciergeEndpoint =
+    /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/morzea-concierge$/.test(endpoint);
+
+  const allowedEndpoint =
+    legacyEndpoint || conciergeEndpoint;
 
   if (config.enabled === false || !allowedEndpoint) {
     console.info("[MORZÉA Agent] Backend is not configured.");
@@ -225,38 +233,204 @@
     launcher.focus();
   }
 
+  async function waitForSupabase(timeoutMs = 10000) {
+    if (window.MORZEA_SUPABASE?.ready) {
+      return true;
+    }
+
+    return new Promise(resolve => {
+      let settled = false;
+
+      const finish = value => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(value);
+      };
+
+      const timer = setTimeout(
+        () => finish(false),
+        timeoutMs
+      );
+
+      window.addEventListener(
+        "morzea:supabase-ready",
+        () => finish(true),
+        { once: true }
+      );
+    });
+  }
+
   async function requestReply(message, attempt = 0) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
-        signal: controller.signal
-      });
+      let headers = {
+        "Content-Type": "application/json"
+      };
 
-      if (response.status >= 500 && attempt === 0) {
-        await new Promise(resolve => setTimeout(resolve, 900));
-        return requestReply(message, 1);
+      let body = {
+        message
+      };
+
+      if (conciergeEndpoint) {
+        const ready =
+          await waitForSupabase();
+
+        if (!ready) {
+          throw new Error(
+            "Supabase authentication is not ready."
+          );
+        }
+
+        const token =
+          await window.MORZEA_SUPABASE
+            .getAccessToken();
+
+        const publishableKey =
+          String(
+            supabaseConfig.publishableKey ||
+            ""
+          );
+
+        if (
+          !token ||
+          !publishableKey.startsWith(
+            "sb_publishable_"
+          )
+        ) {
+          throw new Error(
+            "Supabase client authentication is incomplete."
+          );
+        }
+
+        headers = {
+          "Content-Type":
+            "application/json",
+          "Authorization":
+            `Bearer ${token}`,
+          "apikey":
+            publishableKey
+        };
+
+        const requestHistory =
+          history
+            .slice(0, -1)
+            .slice(
+              -Number(
+                config.maxHistoryMessages ||
+                8
+              )
+            )
+            .map(item => ({
+              role:
+                item.role,
+              content:
+                item.text
+            }));
+
+        body = {
+          site:
+            config.siteId ||
+            "morzea-web-v1",
+          message,
+          lang:
+            isArabic()
+              ? "ar"
+              : "en",
+          sessionId:
+            window.MORZEA_SUPABASE
+              ?.sessionId ||
+            window.MORZEA_TELEMETRY
+              ?.sessionId ||
+            "",
+          history:
+            requestHistory,
+          page: {
+            title:
+              document.title,
+            path:
+              location.pathname,
+            url:
+              location.href
+          }
+        };
       }
 
-      const data = await response.json().catch(() => ({}));
+      const response = await fetch(
+        endpoint,
+        {
+          method:
+            "POST",
+          headers,
+          body:
+            JSON.stringify(body),
+          signal:
+            controller.signal
+        }
+      );
+
+      if (
+        response.status >= 500 &&
+        attempt === 0
+      ) {
+        await new Promise(
+          resolve =>
+            setTimeout(
+              resolve,
+              900
+            )
+        );
+
+        return requestReply(
+          message,
+          1
+        );
+      }
+
+      const data =
+        await response
+          .json()
+          .catch(
+            () => ({})
+          );
 
       if (!response.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
+        throw new Error(
+          data.error ||
+          `HTTP ${response.status}`
+        );
       }
 
-      if (!data.reply || typeof data.reply !== "string") {
-        throw new Error("Empty response");
+      const answer =
+        conciergeEndpoint
+          ? data.answer
+          : data.reply;
+
+      if (
+        typeof answer !==
+          "string" ||
+        !answer.trim()
+      ) {
+        throw new Error(
+          "Empty response"
+        );
       }
 
-      return data.reply.trim();
+      return answer.trim();
     } catch (error) {
-      if (error.name === "AbortError" && attempt === 0) {
-        return requestReply(message, 1);
+      if (
+        error.name ===
+          "AbortError" &&
+        attempt === 0
+      ) {
+        return requestReply(
+          message,
+          1
+        );
       }
+
       throw error;
     } finally {
       clearTimeout(timer);

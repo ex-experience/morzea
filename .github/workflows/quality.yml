@@ -30,6 +30,7 @@ jobs:
           node --check app.js
           node --check morzea-config.js
           node --check morzea-agent.js
+          node --check morzea-supabase.js
           node --check production-enhancements.js
 
       - name: Check for unresolved merge markers
