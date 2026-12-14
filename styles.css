@@ -2565,3 +2565,28 @@
 @media(max-width:600px){.morzea-account-label{display:none}}
 
 #morzeaGuestInterest{margin-top:24px;padding-top:18px;border-top:1px solid #a89b89}#morzeaGuestInterest h3{font-size:17px}#morzeaInterestPrivacy,#morzeaInterestStatus{font-size:11px;line-height:1.6}#morzeaInterestStatus{font-weight:600;color:#9b1950}
+
+/* V10: contrast, keyboard focus, search, request centre */
+#shop .kicker,.product-luxury-card .ritual-label,.product-modal-v4 .ritual-label{color:#79512f}
+.product-luxury-card .catalog-availability.is-coming{color:#64575c}
+#shop .product-view-tag{color:#674831}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid #d10a62!important;outline-offset:3px}
+.morzea-footer-link{display:block;border:0;padding:0;background:transparent;color:#d9cbd1;font:inherit;font-size:12px;margin:9px 0;text-align:start}
+.morzea-search-result{display:block;width:100%;text-align:start;padding:13px 8px;border:0;border-bottom:1px solid #a89b89;background:transparent;color:inherit;font-size:14px}
+.morzea-account select,.morzea-account textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid #a89b89;padding:10px;box-sizing:border-box}
+.morzea-loyalty-panel{border:1px solid #a89b89;padding:14px;margin:15px 0}
+.morzea-loyalty-panel h3,#morzeaRequestsTitle{font-size:15px;margin:0 0 7px}
+#morzeaLoyaltyBalance{font:400 28px Georgia,serif}
+#morzeaRequestStatus[data-error=true]{color:#a0003d}
+#morzeaRequestStatus,#morzeaRequestNote,#morzeaLoyaltyNote{font-size:12px;line-height:1.6}
+#morzeaCentreButton{margin-top:12px}
+.morzea-policy-page{max-width:920px;margin:auto;padding:32px 24px 64px}
+.morzea-policy-page h1{font-family:var(--serif);font-size:clamp(32px,6vw,52px)}
+.morzea-policy-page section{padding:20px 0;border-top:1px solid var(--line)}
+.morzea-policy-page nav{display:flex;gap:12px;flex-wrap:wrap}
+.morzea-policy-page a{text-decoration:underline;text-underline-offset:3px}
+.morzea-policy-page p{max-width:78ch}
+.morzea-policy-page .policy-ar{direction:rtl;text-align:right;font-family:var(--arabic)}
+
+/* V10 audited contrast correction */
+[data-t="originK"],[data-t="privateList"]{color:#704525}

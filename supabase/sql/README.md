@@ -37,3 +37,11 @@ Release V7: Concierge intentionally paused by owner. No Gemini secret required w
 - Guest waitlist accepts explicit membership/news/loyalty interests with pending_verification status. No mailing campaigns or points awards, and no online payment. No pending email is treated as a verified subscription.
 - Auth site URL and redirect allowlist changed to https://ex-experience.github.io/morzea/ only; email confirmations and anonymous limit retained.
 - Remaining advisories: intentional owner-only anonymous cart access, previous legacy/archive/realtime warnings, leaked-password protection disabled, no CAPTCHA configured. Review privacy retention policy and configure CAPTCHA and SMTP before larger public launch. Do not expose service keys.
+
+## V10 commercial-readiness release
+- Applied MORZEA-CUSTOMER-READINESS-V10.sql: private customer requests with one request per identity/type, server-managed loyalty ledger, RLS and limited grants. No points earning/redemption, payment or automated replies.
+- Added Arabic/English product and size search, account care/privacy request and export, prelaunch privacy/terms/shipping/returns pages, focus/contrast/accessible labels, reduced-motion and delayed cinematic playback.
+- CSP and referrer policy are delivered as HTML metadata; GitHub Pages does not provide custom response headers. Existing inline script/style requires unsafe-inline; not a complete XSS defense.
+- Public verified registration remains disabled until a real SMTP provider and production email delivery are validated. Do not disable email confirmation. Configure SMTP in Supabase Auth using the provider's verified sending domain and secret stored only in Supabase; configure CAPTCHA, password breach protection where supported and verify browser flows before enabling signup. Never commit credentials.
+- The legal controller's registered name, contact, retention schedule, cross-border safeguards, shipping rates and refund procedures require owner/legal approval before paid checkout.
+- V10 local browser regression: bilingual product search, bag persistence, pending interest, request creation/duplicate prevention, customer-data download, denial of client loyalty write, policy anchors and desktop layout. Axe automated WCAG scan: no violations in checked English/Arabic mobile and English desktop states. Not full manual accessibility certification.

@@ -2,6 +2,9 @@
 <html lang="en" dir="ltr">
 
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://uqvmmthvnllgllkyqguy.supabase.co; media-src 'self' blob: https://uqvmmthvnllgllkyqguy.supabase.co; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://esm.sh https://uqvmmthvnllgllkyqguy.supabase.co wss://uqvmmthvnllgllkyqguy.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+
   <meta charset="utf-8">
 
   <meta
@@ -169,7 +172,7 @@
 
   <link
     rel="stylesheet"
-    href="styles.css?v=9"
+    href="styles.css?v=10"
   >
 
   <link rel="stylesheet" href="./production-enhancements.css">
@@ -264,11 +267,10 @@
       <video
         id="morzeaHeroVideo"
         class="cinematic-hero__video"
-        autoplay
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="none"
         poster="assets/img/morzea-hero-poster.jpg"
         width="1194"
         height="512"
@@ -346,7 +348,7 @@
           <button
             class="hero-icon"
             type="button"
-            aria-label="Search"
+            id="morzeaSearchButton" aria-label="Search"
           >
             <svg
               viewBox="0 0 24 24"
@@ -467,7 +469,7 @@
 
       </span>
 
-      <span>PLAY FILM</span>
+      <span id="morzeaFilmLabel">PLAY FILM</span>
 
     </button>
 
@@ -1110,17 +1112,19 @@
             CLIENT CARE
           </h4>
 
-          <a href="#" data-t="footerShipping" aria-disabled="true">
+          <a href="policies.html#shipping" data-t="footerShipping">
             Shipping
           </a>
 
-          <a href="#" data-t="footerReturns" aria-disabled="true">
+          <a href="policies.html#returns" data-t="footerReturns">
             Returns
           </a>
 
-          <a href="#" data-t="footerContact" aria-disabled="true">
+          <button class="morzea-footer-link" id="morzeaContactButton" type="button" data-t="footerContact">
             Contact
-          </a>
+          </button>
+          <a href="policies.html#privacy" data-t="footerPrivacy">Privacy</a>
+          <a href="policies.html#terms" data-t="footerTerms">Terms</a>
 
         </div>
 
@@ -1279,6 +1283,18 @@
       video.loop = true;
       video.playsInline = true;
 
+      const filmLabel = document.getElementById("morzeaFilmLabel");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let manuallyPaused = false;
+      const updateFilm = function () {
+        const playing = !video.paused;
+        const ar = document.documentElement.lang === "ar";
+        filmLabel.textContent = playing ? (ar ? "إيقاف الفيلم" : "PAUSE FILM") : (ar ? "تشغيل الفيلم" : "PLAY FILM");
+        control.setAttribute("aria-label",filmLabel.textContent);
+      };
+      video.addEventListener("play",updateFilm);
+      video.addEventListener("pause",updateFilm);
+      new MutationObserver(updateFilm).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
       const startVideo = function () {
         const promise = video.play();
 
@@ -1289,20 +1305,20 @@
         }
       };
 
-      startVideo();
-
+      const autoFilm = function () {
+        if(!manuallyPaused && !document.hidden && !reduce.matches && !navigator.connection?.saveData) startVideo();
+      };
+      if(document.readyState==="complete") setTimeout(autoFilm,1200);
+      else window.addEventListener("load",()=>setTimeout(autoFilm,1200),{once:true});
       control.addEventListener("click", function () {
-        video.currentTime = 0;
-        startVideo();
+        if(video.paused){manuallyPaused=false;startVideo();}
+        else {manuallyPaused=true;video.pause();}
       });
-
       document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          video.pause();
-        } else {
-          startVideo();
-        }
+        if(document.hidden)video.pause();else autoFilm();
       });
+      reduce.addEventListener?.("change",()=>{if(reduce.matches)video.pause();});
+      updateFilm();
 
 
       /* MORZÉA 03 / NOURISH cinematic reveal */
@@ -1343,7 +1359,7 @@
        Loaded last to preserve all existing page behavior
        ========================================================= -->
 
-  <script src="morzea-config.js?v=9"></script>
+  <script src="morzea-config.js?v=10"></script>
 
   <dialog class="morzea-account" id="morzeaAccount" aria-labelledby="morzeaAccountTitle">
     <header><span class="kicker">MORZÉA / PRIVATE LIST</span><button type="button" id="morzeaAccountClose" class="icon" aria-label="Close">×</button></header>
@@ -1369,16 +1385,39 @@
       <p id="morzeaMemberEmail"></p><p id="morzeaHistory"></p>
       <label class="morzea-consent"><input type="checkbox" id="morzeaNewsOpt"><span id="morzeaNewsLabel">Receive brand news</span></label>
       <label class="morzea-consent"><input type="checkbox" id="morzeaLoyaltyOpt"><span id="morzeaLoyaltyLabel">Join loyalty programme</span></label>
+      <section class="morzea-loyalty-panel"><h3 id="morzeaLoyaltyTitle">Loyalty balance</h3><strong id="morzeaLoyaltyBalance">—</strong><ul id="morzeaLoyaltyHistory"></ul><p id="morzeaLoyaltyNote"></p></section>
       <p id="morzeaMemberNote"></p>
       <div class="morzea-account-actions"><button type="button" class="btn primary" id="morzeaSavePrefs">Save preferences</button><button type="button" class="btn" id="morzeaSignOut">Sign out</button></div>
     </section>
     <p id="morzeaCustomerStatus" role="status" aria-live="polite"></p>
+    <button type="button" class="btn" id="morzeaCentreButton">Customer care &amp; privacy</button>
+    <p><a href="policies.html#privacy" data-t="footerPrivacy">Privacy</a> · <a href="policies.html#terms" data-t="footerTerms">Terms</a></p>
   </dialog>
-  <script src="app.js?v=9"></script>
-  <script type="module" src="morzea-supabase.js?v=9"></script>
-  <script src="morzea-customers.js?v=9" defer></script>
 
-  <script src="./production-enhancements.js" defer></script>
+  <dialog class="morzea-account" id="morzeaSearch" aria-labelledby="morzeaSearchTitle">
+    <header><h2 id="morzeaSearchTitle">Search the collection</h2><button class="icon" type="button" id="morzeaSearchClose">Close</button></header>
+    <label><span id="morzeaSearchLabel">Product or size</span><input id="morzeaSearchInput" type="search" autocomplete="off" maxlength="80"></label>
+    <p id="morzeaSearchCount" role="status"></p><div id="morzeaSearchResults"></div>
+  </dialog>
+  <dialog class="morzea-account" id="morzeaRequestDialog" aria-labelledby="morzeaRequestTitle">
+    <header><h2 id="morzeaRequestTitle">Customer care &amp; privacy</h2><button class="icon" type="button" id="morzeaRequestClose">Close</button></header>
+    <p id="morzeaRequestNote"></p>
+    <form id="morzeaRequestForm">
+      <label><span id="morzeaRequestEmailLabel">Contact email</span><input id="morzeaRequestEmail" type="email" required maxlength="254" autocomplete="email"></label>
+      <label><span id="morzeaRequestTypeLabel">Request type</span><select id="morzeaRequestType"><option value="support">Support</option><option value="privacy_access">Access my data</option><option value="privacy_correct">Correct my data</option><option value="privacy_delete">Delete my data</option></select></label>
+      <label><span id="morzeaRequestMessageLabel">Details</span><textarea id="morzeaRequestMessage" rows="3" maxlength="500"></textarea></label>
+      <button id="morzeaRequestSubmit" class="btn primary" type="submit">Submit request</button>
+    </form>
+    <h3 id="morzeaRequestsTitle">My requests</h3><ul id="morzeaRequestList"></ul>
+    <button type="button" id="morzeaExportData" class="btn">Export my customer data</button>
+    <p id="morzeaRequestStatus" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="app.js?v=10"></script>
+  <script type="module" src="morzea-supabase.js?v=10"></script>
+  <script src="morzea-customers.js?v=10" defer></script>
+  <script src="morzea-v10.js?v=10" defer></script>
+
+  <script src="./production-enhancements.js?v=10" defer></script>
 
 </body>
 
