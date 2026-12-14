@@ -24,7 +24,7 @@ jobs:
       - name: Validate local assets and required files
         run: python scripts/validate_site.py
 
-      - name: Check JavaScript syntax
+      - name: Check JavaScript and Edge Function syntax
         shell: bash
         run: |
           node --check app.js
@@ -32,6 +32,19 @@ jobs:
           node --check morzea-agent.js
           node --check morzea-supabase.js
           node --check production-enhancements.js
+          node --experimental-strip-types --check supabase/functions/morzea-concierge/index.ts
+
+      - name: Verify production SQL archive
+        shell: bash
+        run: |
+          echo "b4af76761933c75f152e4e952af537d8779d9af1d6da46b948c2b1fde7e88f43  supabase/sql/MORZEA-PRODUCTION-INIT-V2.sql" | sha256sum -c -
+          echo "0418615cdb9727a16f729b39af32b34dcc82e4f5431baa5a8c8181e504a6c6b3  supabase/sql/MORZEA-PRODUCTION-HARDENING-V3.sql" | sha256sum -c -
+
+      - name: Verify storage asset manifest
+        shell: bash
+        run: |
+          python scripts/build_storage_manifest.py
+          git diff --exit-code -- supabase/storage/morzea-public-manifest.json
 
       - name: Check for unresolved merge markers
         shell: bash
