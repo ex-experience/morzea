@@ -127,8 +127,8 @@ for function_name in ("morzea-concierge",):
         headers,
     )
     print(f"Edge Function {function_name}: HTTP {status}")
-    if status == 404:
-        failures.append(f"Edge Function {function_name} is not deployed")
+    if status != 404:
+        failures.append(f"Paused Edge Function {function_name} unexpectedly returns HTTP {status}")
 
 if failures:
     print("\nNOT READY:")

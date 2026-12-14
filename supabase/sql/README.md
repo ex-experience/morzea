@@ -19,7 +19,7 @@ Target: uqvmmthvnllgllkyqguy. Do not execute any reset against another project.
 
 ## Release gate
 
-Do not merge the production branch until GEMINI_API_KEY is set securely as an Edge Function secret, available Gemini models are validated, authenticated Arabic/English concierge responses and browser E2E pass, and remaining security advisories are reviewed. Never commit secret keys, database passwords, service-role credentials, or access tokens. Keep the existing live site until release checks pass.
+Release V7: Concierge intentionally paused by owner. No Gemini secret required while disabled. The site must not load morzea-agent.js and its runtime agent flag must remain false. Keep database and media active. Before re-enabling, configure Gemini securely, redeploy the function and validate authenticated Arabic/English responses.
 
 ## Historical SQL files
 

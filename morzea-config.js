@@ -69,24 +69,12 @@ window.MORZEA_CONFIG = Object.freeze({
    * Supabase client is enabled in index.html.
    */
   agent: {
-
-    enabled:
-      true,
-
-    endpoint:
-      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/morzea-concierge",
-
-    productionEndpoint:
-      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/morzea-concierge",
-
-    siteId:
-      "morzea-web-v1",
-
-    maxHistoryMessages:
-      8,
-
-    maxMessageChars:
-      2500
+    enabled: false,
+    endpoint: "",
+    productionEndpoint: "",
+    siteId: "morzea-web-v1",
+    maxHistoryMessages: 8,
+    maxMessageChars: 2500
   },
 
 

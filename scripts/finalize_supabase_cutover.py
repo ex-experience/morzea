@@ -67,17 +67,11 @@ def main() -> None:
             "publishable key",
         )
 
-    config = replace_once(
-        config,
-        f'"{LEGACY_ENDPOINT}"',
-        f'"{PRODUCTION_ENDPOINT}"',
-        "concierge endpoint",
-    )
 
     index = replace_once(
         index,
         '<script src="morzea-config.js?v=2"></script>',
-        '<script src="morzea-config.js?v=3"></script>',
+        '<script src="morzea-config.js?v=4"></script>',
         "config cache version",
     )
 
@@ -88,12 +82,9 @@ def main() -> None:
         "telemetry runtime",
     )
 
-    index = replace_once(
-        index,
-        '<script type="module" src="morzea-agent.js?v=2"></script>',
-        '<script type="module" src="morzea-agent.js?v=3"></script>',
-        "agent cache version",
-    )
+
+    if not re.search(r"agent:\s*\{\s*enabled:\s*false", config) or "morzea-agent.js" in index:
+        raise RuntimeError("Concierge must remain disabled for this release")
 
     if PLACEHOLDER in config:
         raise RuntimeError("Publishable-key placeholder remains after cutover")

@@ -63,6 +63,7 @@ if index_path.exists():
     index_html = index_path.read_text(encoding="utf-8")
 
     for dead_reference in (
+        "morzea-agent.js",
         "chat-widget.js",
         "chat-widget.css",
         "chat-config.js",
