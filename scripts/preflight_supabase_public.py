@@ -25,6 +25,9 @@ EXPECTED_TABLES = [
     "morzea_ai_sessions",
     "morzea_ai_messages",
     "morzea_errors",
+    "morzea_customer_carts",
+    "morzea_customer_preferences",
+    "morzea_customer_waitlist",
 ]
 
 

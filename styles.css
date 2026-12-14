@@ -2540,3 +2540,28 @@
 
 /* MORZEA catalog availability */
 .catalog-availability{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:11px;letter-spacing:.11em;text-transform:uppercase;margin:.75rem 0;color:var(--muted);font-weight:600}.catalog-micro-lot{border:1px solid currentColor;padding:.3rem .5rem;color:var(--accent,#d10a62)}.catalog-availability.is-available{color:var(--accent,#d10a62)}.catalog-size-label{display:flex;align-items:center;gap:.65rem;font-size:12px;margin:.6rem 0;color:var(--muted)}.catalog-size-select{font:inherit;background:transparent;color:inherit;border:1px solid currentColor;padding:.35rem .6rem;border-radius:0}.catalog-availability.is-coming{letter-spacing:.13em}
+
+/* MORZEA V9 - account, consent and saved bag */
+.morzea-account-trigger{display:inline-flex;align-items:center;gap:6px}
+.morzea-account-label{font-size:10px;letter-spacing:.06em;white-space:nowrap}
+.morzea-account{width:min(92vw,520px);max-height:88dvh;overflow:auto;border:1px solid #a89b89;background:#f7f3eb;color:#181512;padding:clamp(18px,4vw,38px);box-sizing:border-box;margin:auto}
+.morzea-account::backdrop{background:rgba(15,12,11,.72)}
+.morzea-account header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.morzea-account h2{font-size:clamp(22px,5vw,36px);letter-spacing:-.035em;margin:20px 0}
+.morzea-account form label:not(.morzea-consent){display:grid;gap:6px;margin:16px 0;font-size:12px}
+.morzea-account input:not([type=checkbox]){width:100%;box-sizing:border-box;background:transparent;border:1px solid #a89b89;padding:12px;font:inherit;color:inherit}
+.morzea-account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.morzea-account .btn{flex:1;min-width:128px}
+.morzea-account button:disabled{opacity:.5;cursor:not-allowed}
+.morzea-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;margin:14px 0;text-align:start}
+.morzea-consent input[type=checkbox]{width:16px;height:16px;flex:0 0 16px;accent-color:#d10a62}
+.news{flex-wrap:wrap}.news .morzea-consent{flex-basis:100%}
+.morzea-account [hidden]{display:none!important}
+#morzeaCustomerStatus{font-size:12px;line-height:1.5;min-height:1.5em}
+#morzeaCustomerStatus[data-error=true]{color:#a0003d}
+#morzeaMemberNote,#morzeaHistory,#morzeaRegistrationNote{font-size:12px;line-height:1.6}
+.morzea-cart-qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.morzea-cart-qty .icon{width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;padding:0;font-size:16px}
+@media(max-width:600px){.morzea-account-label{display:none}}
+
+#morzeaGuestInterest{margin-top:24px;padding-top:18px;border-top:1px solid #a89b89}#morzeaGuestInterest h3{font-size:17px}#morzeaInterestPrivacy,#morzeaInterestStatus{font-size:11px;line-height:1.6}#morzeaInterestStatus{font-weight:600;color:#9b1950}

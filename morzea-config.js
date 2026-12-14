@@ -68,6 +68,8 @@ window.MORZEA_CONFIG = Object.freeze({
    * Current endpoint remains /chat until the authenticated
    * Supabase client is enabled in index.html.
    */
+  customer: { registrationEnabled: false },
+
   agent: {
     enabled: false,
     endpoint: "",
