@@ -29,3 +29,11 @@ Release V7: Concierge intentionally paused by owner. No Gemini secret required w
 - MORZEA-FRESH-INSTALL-V5.sql
 - MORZEA-RESET-AHAD-TO-MORZEA-V6.sql
 - MORZEA-ARCHIVE-AHAD-V7.sql
+
+## V8 / V9 production status
+- V8 catalog: active MICRO LOT soap 250g and 150g, existing 110 SAR preview price; Kessa and Argan coming soon with NULL prices. AI function removed, frontend AI disabled.
+- V9: applied MORZEA-CUSTOMERS-V9.sql and MORZEA-CUSTOMER-WAITLIST-V9B.sql. 3 new customer tables, all RLS enabled. Guest cart, quantities, cumulative size interests, verified member preferences and unverified waitlist.
+- Live guest API and mobile/desktop browser tests passed; verified member transfer and opt-in tested with mocks, not live email confirmation. Existing member login UI available. Public registration is gated by customer.registrationEnabled=false until custom SMTP, confirmation delivery and public member browser E2E are verified.
+- Guest waitlist accepts explicit membership/news/loyalty interests with pending_verification status. No mailing campaigns or points awards, and no online payment. No pending email is treated as a verified subscription.
+- Auth site URL and redirect allowlist changed to https://ex-experience.github.io/morzea/ only; email confirmations and anonymous limit retained.
+- Remaining advisories: intentional owner-only anonymous cart access, previous legacy/archive/realtime warnings, leaked-password protection disabled, no CAPTCHA configured. Review privacy retention policy and configure CAPTCHA and SMTP before larger public launch. Do not expose service keys.

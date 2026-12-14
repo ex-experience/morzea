@@ -537,7 +537,7 @@ async function initialize() {
             autoRefreshToken:
               true,
             detectSessionInUrl:
-              false,
+              true,
             storageKey:
               "morzea-supabase-auth"
           },
@@ -549,6 +549,12 @@ async function initialize() {
           }
         }
       );
+
+    state.client.auth.onAuthStateChange((_event, session) => {
+      state.session = session;
+      state.user = session?.user || null;
+      state.ready = !!state.user;
+    });
 
     let {
       data:
@@ -612,7 +618,7 @@ async function initialize() {
         title:
           document.title,
         url:
-          location.href,
+          location.origin + location.pathname,
         referrer:
           document.referrer,
         ...campaign()
@@ -762,48 +768,7 @@ function setupInteractionTracking() {
     true
   );
 
-  document.addEventListener(
-    "submit",
-    (
-      event
-    ) => {
-      if (
-        event.target?.id !==
-        "news"
-      ) {
-        return;
-      }
-
-      const email =
-        clean(
-          event.target
-            .querySelector(
-              "input[type='email']"
-            )
-            ?.value ||
-          "",
-          320
-        );
-
-      if (!email) {
-        return;
-      }
-
-      lead(
-        "newsletter",
-        { email }
-      );
-
-      track(
-        "newsletter_submit",
-        {
-          hasEmail:
-            true
-        }
-      );
-    },
-    true
-  );
+  // Newsletter opt-in is handled by the customer module.
 }
 
 function setupErrorTracking() {

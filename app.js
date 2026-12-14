@@ -127,6 +127,8 @@ const T={
   empty:'Your bag is empty.',
   subtotal:'Subtotal',
   checkout:'Checkout preview',
+  saveBag:'Save bag / My account',
+  cartPrivacy:'Online payment is not active yet.',
   prototype:'Commerce backend is not connected in this preview.',
   details:'Product detail',
   how:'How to use',
@@ -218,6 +220,8 @@ const T={
   empty:'الحقيبة فارغة.',
   subtotal:'الإجمالي',
   checkout:'معاينة الدفع',
+  saveBag:'حفظ السلة / حسابي',
+  cartPrivacy:'الدفع الإلكتروني غير مفعّل بعد.',
   prototype:'نظام التجارة غير متصل في هذه النسخة.',
   details:'تفاصيل المنتج',
   how:'طريقة الاستخدام',
@@ -499,7 +503,7 @@ function add(id){
  const p=P[id],size=selectedSizes[id];
  if(!p?.available||!p.sizes?.includes(size))return;
  const key=`${id}:${size}`;
- cart[key]=(cart[key]||0)+1;
+ cart[key]=Math.min(99,(cart[key]||0)+1);
  saveCart();
  showToast(tr('added'));
 }
@@ -509,10 +513,21 @@ function removeItem(id){
  saveCart();
 }
 
+function changeCartQty(id,delta){
+ if(!/^01:(250g|150g)$/.test(id)||!cart[id])return;
+ const next=Math.max(0,Math.min(99,cart[id]+delta));
+ if(next)cart[id]=next;else delete cart[id];
+ saveCart();
+}
 function saveCart(){
  localStorage.setItem('morzea-cart',JSON.stringify(cart));
  renderCart();
+ window.dispatchEvent(new CustomEvent('morzea:cart-change'));
 }
+window.MORZEA_CART={
+ get:()=>({...cart}),
+ replace:next=>{cart=Object.fromEntries(Object.entries(next||{}).filter(([k,q])=>/^01:(250g|150g)$/.test(k)&&Number.isInteger(q)&&q>0&&q<=99));localStorage.setItem('morzea-cart',JSON.stringify(cart));renderCart();}
+};
 
 function renderCart(){
  const c=Object.values(cart).reduce((a,b)=>a+b,0);
@@ -553,6 +568,11 @@ function renderCart(){
      <b>${p.name[lang]} · ${size}</b>
      <div style="font-size:11px;color:var(--muted)">
       ${q} × ${money(p.price)}
+     </div>
+     <div class="morzea-cart-qty">
+      <button type="button" class="icon" onclick="changeCartQty('${id}',-1)" aria-label="${lang==='ar'?'تقليل الكمية':'Decrease quantity'}">−</button>
+      <span>${q}</span>
+      <button type="button" class="icon" onclick="changeCartQty('${id}',1)" aria-label="${lang==='ar'?'زيادة الكمية':'Increase quantity'}" ${q>=99?'disabled':''}>+</button>
      </div>
     </div>
 
@@ -813,9 +833,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
  });
 
- document.querySelector('#news').onsubmit=e=>{
-  e.preventDefault();
-  showToast(lang==='ar'?'تم تسجيل اهتمامك':'Interest captured');
-  e.target.reset();
- };
+ // Newsletter handled by customer module.
 });
