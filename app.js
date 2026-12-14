@@ -3,14 +3,14 @@ const P={
   num:'01',
   ritual:{en:'SOFTEN',ar:'التليين'},
   name:{en:'Moroccan Black Soap',ar:'الصابون البلدي المغربي'},
-  sub:{en:'Authentic Moroccan Beldi soap · 200 g',ar:'صابون بلدي مغربي أصلي فاخر · 200 غ'},
+  sub:{en:'Beldi-style black soap ritual · 200 g',ar:'صابون بلدي لطقس الحمّام · 200 غ'},
   price:110,
-  img:'assets/img/morzea-soap-01.jpg.png',
+  img:'assets/img/morzea-soap-01.webp',
   fallback:'assets/img/product-soap.jpg',
   images:[
-   'assets/img/morzea-soap-01.jpg.png',
-   'assets/img/morzea-soap-02.jpg.png',
-   'assets/img/morzea-soap-03.jpg.png'
+   'assets/img/morzea-soap-01.webp',
+   'assets/img/morzea-soap-02.webp',
+   'assets/img/morzea-soap-03.webp'
   ],
   accent:'#d10a62',
   desc:{
@@ -29,15 +29,15 @@ const P={
  '02':{
   num:'02',
   ritual:{en:'REVEAL',ar:'الكشف'},
-  name:{en:'Moroccan Kessa',ar:'الليفة المغربية الأصلية'},
+  name:{en:'Moroccan Kessa',ar:'الليفة المغربية'},
   sub:{en:'Premium exfoliating Kessa · 1 glove',ar:'ليفة كيسا مغربية فاخرة للتقشير · قطعة واحدة'},
   price:65,
-  img:'assets/img/morzea-kessa-01.jpg.png',
+  img:'assets/img/morzea-kessa-01.webp',
   fallback:'assets/img/product-kessa.jpg',
   images:[
-   'assets/img/morzea-kessa-01.jpg.png',
-   'assets/img/morzea-kessa-02.jpg.png',
-   'assets/img/morzea-kessa-03.jpg.png'
+   'assets/img/morzea-kessa-01.webp',
+   'assets/img/morzea-kessa-02.webp',
+   'assets/img/morzea-kessa-03.webp'
   ],
   accent:'#e66c1c',
   desc:{
@@ -56,15 +56,15 @@ const P={
  '03':{
   num:'03',
   ritual:{en:'NOURISH',ar:'التغذية'},
-  name:{en:'Organic Moroccan Argan Oil',ar:'زيت الأرجان المغربي العضوي'},
-  sub:{en:'Pure facial argan oil · 30 ml',ar:'زيت أرجان نقي مخصص للبشرة · 30 مل'},
+  name:{en:'Argan Facial Oil',ar:'زيت الأرجان للوجه'},
+  sub:{en:'Facial argan oil · 30 ml',ar:'زيت أرجان للعناية بالبشرة · 30 مل'},
   price:180,
-  img:'assets/img/morzea-argan-01.jpg.png',
+  img:'assets/img/morzea-argan-01.webp',
   fallback:'assets/img/product-argan.jpg',
   images:[
-   'assets/img/morzea-argan-01.jpg.png',
-   'assets/img/morzea-argan-02.jpg.png',
-   'assets/img/morzea-argan-03.jpg.png'
+   'assets/img/morzea-argan-01.webp',
+   'assets/img/morzea-argan-02.webp',
+   'assets/img/morzea-argan-03.webp'
   ],
   accent:'#0c776c',
   desc:{
@@ -76,8 +76,8 @@ const P={
    ar:'دفّئي 2–4 قطرات بين أطراف الأصابع واضغطي بلطف على الوجه والرقبة. عدلي الكمية حسب نوع البشرة واختبريه على منطقة صغيرة قبل أول استخدام.'
   },
   origin:{
-   en:'Organic Moroccan argan positioning requires documentary proof of organic certification, Moroccan origin and purity before launch.',
-   ar:'يتطلب توصيف زيت الأرجان المغربي العضوي إثبات الاعتماد العضوي والمنشأ المغربي والنقاء قبل الإطلاق.'
+   en:'Argan oil origin, purity, extraction method and any organic positioning require documentary proof before launch.',
+   ar:'تتطلب ادعاءات منشأ زيت الأرجان ونقائه وطريقة استخلاصه وأي توصيف عضوي إثباتًا موثقًا قبل الإطلاق.'
   }
  }
 };
@@ -88,7 +88,7 @@ const T={
   shop:'Shop',
   ritual:'Ritual',
   origin:'Origin',
-  heroK:'Saudi founded · Moroccan rooted',
+  heroK:'Founded in Saudi Arabia · Rooted in Morocco',
   heroT:'Beauty is not added.<br><em>It is revealed.</em>',
   heroL:'Three Moroccan essentials rebuilt as one precise, contemporary ritual.',
   shopBtn:'Shop the ritual',
@@ -133,7 +133,43 @@ const T={
   usage:'Ritual usage',
   collectionShotK:'THE COMPLETE RITUAL',
   collectionShotT:'Three essentials.<br><em>One house.</em>',
-  collectionShotP:'MORZÉA brings SOFTEN, REVEAL and NOURISH into one deliberately edited Moroccan ritual.'
+  collectionShotP:'MORZÉA brings SOFTEN, REVEAL and NOURISH into one deliberately edited Moroccan ritual.',
+  privateList:'PRIVATE LIST',
+  nourishStep:'03 / NOURISH',
+  nourishHeroTitle:'A few drops.<br><em>A deliberate finish.</em>',
+  nourishHeroP:'The final MORZÉA gesture: argan facial oil, applied slowly to clean skin as light, texture and contact complete the ritual.',
+  nourishContactK:'01 / CONTACT',
+  nourishContactT:'Oil meets skin.',
+  nourishFinalTouch:'THE FINAL TOUCH',
+  nourishManifestoT:'Nourishment,<br><em>made visible.</em>',
+  nourishManifestoP:'The closing MORZÉA ritual is designed around a small, controlled application of argan oil to clean skin—expressed through texture, golden light and direct contact.',
+  nourishTextureK:'TEXTURE',
+  nourishTextureV:'Silken oil',
+  nourishRitualK:'RITUAL',
+  nourishRitualV:'2–4 drops',
+  nourishFinishK:'FINISH',
+  nourishFinishV:'Soft luminosity',
+  nourishCTA:'DISCOVER ARGAN OIL',
+  nourishRitualFrameK:'02 / RITUAL',
+  nourishRitualFrameT:'The measured gesture.',
+  nourishObjectK:'03 / OBJECT',
+  nourishObjectT:'MORZÉA Argan Facial Oil.',
+  nourishClosing:'DOCUMENTED ORIGIN · CONTROLLED APPLICATION · DELIBERATE FINISH',
+  footerAbout:'A Saudi-founded beauty house rooted in Moroccan ritual. Beauty is not added. It is revealed.',
+  footerRitual:'RITUAL',
+  footerSoften:'01 / SOFTEN',
+  footerReveal:'02 / REVEAL',
+  footerNourish:'03 / NOURISH',
+  footerHouse:'HOUSE',
+  footerOriginPassport:'Origin Passport',
+  footerTheRitual:'The Ritual',
+  footerJournal:'Journal · Coming soon',
+  footerCare:'CLIENT CARE',
+  footerShipping:'Shipping · Coming soon',
+  footerReturns:'Returns · Coming soon',
+  footerContact:'Contact · Coming soon',
+  footerCopyright:'© 2026 MORZÉA™',
+  footerStatus:'Product claims remain subject to final supplier and regulatory documentation'
  },
  ar:{
   lang:'EN',
@@ -147,18 +183,18 @@ const T={
   originBtn:'اكتشف نظام الإثبات',
   collectionK:'مجموعة الإطلاق',
   collectionT:'ثلاثة منتجات. كشف واحد.',
-  collectionN:'إطلاق متعمد الصغر: تهيئة وتقشير وتغذية. كل منتج يستحق مكانه.',
+  collectionN:'إطلاق محدود عن قصد: تهيئة وتقشير وتغذية. كل منتج يستحق مكانه.',
   add:'أضف إلى الحقيبة',
   quick:'اكتشف',
   ritualK:'نظام MORZÉA',
   ritualT:'تليين. كشف. تغذية.',
   r1:'تهيئة بالدفء والملمس الكثيف للصابون البلدي المغربي.',
-  r2:'احتكاك متحكم يكشف ما قامت الخطوة الأولى بتليينه.',
+  r2:'تقشير بحركات مضبوطة يكشف ما قامت الخطوة الأولى بتليينه.',
   r3:'بضع قطرات تكمل الطقس على بشرة نظيفة ورطبة قليلًا.',
   originK:'جواز منشأ MORZÉA',
   originT:'الأصل ليس ديكورًا.<br>الأصل هو الدليل.',
   originP:'صُممت العلامة لربط كل دفعة تجارية بالمورد والمكان والتاريخ ومواصفات المكونات والشهادات المتاحة ووثائق الجودة.',
-  house:'الدار التجارية',
+  house:'دار العلامة',
   houseV:'تأسست في المملكة العربية السعودية',
   root:'جذر المنتج',
   rootV:'الطقس والتوريد المغربي',
@@ -185,14 +221,51 @@ const T={
   usage:'طريقة الاستخدام',
   collectionShotK:'الطقس الكامل',
   collectionShotT:'ثلاثة أساسيات.<br><em>دار واحدة.</em>',
-  collectionShotP:'تجمع MORZÉA بين التليين والكشف والتغذية في طقس مغربي واحد منتقى بعناية.'
+  collectionShotP:'تجمع MORZÉA بين التليين والكشف والتغذية في طقس مغربي واحد منتقى بعناية.',
+  privateList:'القائمة الخاصة',
+  nourishStep:'03 / التغذية',
+  nourishHeroTitle:'بضع قطرات.<br><em>لمسة ختامية مدروسة.</em>',
+  nourishHeroP:'اللمسة الختامية في MORZÉA: زيت أرجان للوجه يُطبّق بهدوء على بشرة نظيفة، لتكتمل التجربة بالملمس والضوء والتلامس.',
+  nourishContactK:'01 / التلامس',
+  nourishContactT:'يلامس الزيت البشرة.',
+  nourishFinalTouch:'اللمسة الأخيرة',
+  nourishManifestoT:'تغذية،<br><em>تظهر أثرها.</em>',
+  nourishManifestoP:'تقوم الخطوة الختامية في طقس MORZÉA على كمية صغيرة ومضبوطة من زيت الأرجان على بشرة نظيفة، ضمن تجربة تبرز الملمس والضوء والتلامس المباشر.',
+  nourishTextureK:'الملمس',
+  nourishTextureV:'زيت حريري',
+  nourishRitualK:'الطقس',
+  nourishRitualV:'2–4 قطرات',
+  nourishFinishK:'اللمسة النهائية',
+  nourishFinishV:'إشراقة ناعمة',
+  nourishCTA:'اكتشف زيت الأرجان',
+  nourishRitualFrameK:'02 / الطقس',
+  nourishRitualFrameT:'حركة محسوبة.',
+  nourishObjectK:'03 / المنتج',
+  nourishObjectT:'زيت الأرجان للوجه من MORZÉA.',
+  nourishClosing:'منشأ موثق · تطبيق مضبوط · لمسة ختامية مدروسة',
+  footerAbout:'دار جمال سعودية التأسيس، متجذرة في الطقس المغربي. الجمال لا نضيفه، بل نكشفه.',
+  footerRitual:'الطقس',
+  footerSoften:'01 / التليين',
+  footerReveal:'02 / الكشف',
+  footerNourish:'03 / التغذية',
+  footerHouse:'الدار',
+  footerOriginPassport:'جواز المنشأ',
+  footerTheRitual:'الطقس',
+  footerJournal:'المجلة · قريبًا',
+  footerCare:'خدمة العملاء',
+  footerShipping:'الشحن · قريبًا',
+  footerReturns:'الاسترجاع · قريبًا',
+  footerContact:'التواصل · قريبًا',
+  footerCopyright:'© 2026 MORZÉA™',
+  footerStatus:'تظل ادعاءات المنتجات خاضعة للتوثيق النهائي من المورد والجهات التنظيمية'
  }
 };
 
 let lang=localStorage.getItem('morzea-lang')||'en',
     cart=JSON.parse(localStorage.getItem('morzea-cart')||'{}'),
     modalProductId=null,
-    modalImageIndex=0;
+    modalImageIndex=0,
+    modalPreviousFocus=null;
 
 const tr=k=>T[lang][k]||k;
 const money=n=>lang==='ar'?`${n} ريال`:`${n} SAR`;
@@ -241,6 +314,8 @@ function renderProducts(){
     <img
      src="${src}"
      alt="${productAlt(p,index)}"
+     width="1122"
+     height="1402"
      loading="lazy"
      decoding="async"
      onerror="imageError(this,'${p.fallback}')"
@@ -268,6 +343,9 @@ function renderProducts(){
        data-product-main="${p.num}"
        src="${productImage(p,0)}"
        alt="${productAlt(p,0)}"
+       width="1122"
+       height="1402"
+       loading="lazy"
        decoding="async"
        onerror="imageError(this,'${p.fallback}')"
       >
@@ -285,7 +363,7 @@ function renderProducts(){
 
     <div class="body">
      <div class="ritual-label">
-      RITUAL ${p.num} · ${p.ritual[lang]}
+      ${lang==='ar'?'الطقس':'RITUAL'} ${p.num} · ${p.ritual[lang]}
      </div>
 
      <h3 class="name">${p.name[lang]}</h3>
@@ -340,8 +418,10 @@ function renderCollectionEditorial(){
  block.innerHTML=`
   <div class="product-collection-editorial__media">
    <img
-    src="assets/img/morzea-ritual-collection-01.jpg.png"
-    alt="MORZÉA complete Moroccan ritual collection"
+    src="assets/img/morzea-ritual-collection-01.webp"
+    alt="${lang==='ar'?'مجموعة طقوس MORZÉA الكاملة':'MORZÉA complete Moroccan ritual collection'}"
+    width="1122"
+    height="1402"
     loading="lazy"
     decoding="async"
     onerror="imageError(this,'assets/img/hero-woman.jpg')"
@@ -435,6 +515,10 @@ function renderCart(){
     <img
      src="${p.img}"
      alt="${p.name[lang]}"
+     width="1122"
+     height="1402"
+     loading="lazy"
+     decoding="async"
      onerror="imageError(this,'${p.fallback}')"
     >
 
@@ -464,13 +548,23 @@ function openCart(){
 }
 
 function closeAll(){
+ const productModal=document.querySelector('#productModal');
+
  document.querySelector('#overlay').classList.remove('open');
  document.querySelector('#drawer').classList.remove('open');
- document.querySelector('#productModal').classList.remove('open');
- document.querySelector('#productModal').classList.remove('product-modal-v4');
+ productModal.classList.remove('open');
+ productModal.classList.remove('product-modal-v4');
+ productModal.removeAttribute('aria-labelledby');
+ productModal.setAttribute('aria-hidden','true');
+
  document.body.classList.remove('lock');
  modalProductId=null;
  modalImageIndex=0;
+
+ if(modalPreviousFocus instanceof HTMLElement){
+  modalPreviousFocus.focus({preventScroll:true});
+ }
+ modalPreviousFocus=null;
 }
 
 function openProduct(id,index=0){
@@ -478,6 +572,10 @@ function openProduct(id,index=0){
        m=document.querySelector('#productModal');
 
  if(!p||!m)return;
+
+ modalPreviousFocus=document.activeElement instanceof HTMLElement
+  ? document.activeElement
+  : null;
 
  modalProductId=id;
  modalImageIndex=Math.max(0,Math.min(index,p.images.length-1));
@@ -492,6 +590,8 @@ function openProduct(id,index=0){
    <img
     src="${src}"
     alt="${productAlt(p,i)}"
+    width="1122"
+    height="1402"
     loading="lazy"
     decoding="async"
     onerror="imageError(this,'${p.fallback}')"
@@ -505,7 +605,7 @@ function openProduct(id,index=0){
   <button
    class="close"
    onclick="closeAll()"
-   aria-label="Close"
+   aria-label="${lang==='ar'?'إغلاق':'Close'}"
   >×</button>
 
   <div class="modal-grid">
@@ -515,6 +615,9 @@ function openProduct(id,index=0){
       id="productModalMainImage"
       src="${productImage(p,modalImageIndex)}"
       alt="${productAlt(p,modalImageIndex)}"
+      width="1122"
+      height="1402"
+      decoding="async"
       onerror="imageError(this,'${p.fallback}')"
      >
 
@@ -531,11 +634,12 @@ function openProduct(id,index=0){
 
    <div class="modal-copy">
     <div class="ritual-label">
-     RITUAL ${p.num} · ${p.ritual[lang]}
+     ${lang==='ar'?'الطقس':'RITUAL'} ${p.num} · ${p.ritual[lang]}
     </div>
 
     <h2
      class="title"
+     id="productModalTitle"
      style="font-size:46px"
     >${p.name[lang]}</h2>
 
@@ -580,9 +684,21 @@ function openProduct(id,index=0){
   </div>
  `;
 
+ m.setAttribute('role','dialog');
+ m.setAttribute('aria-modal','true');
+ m.setAttribute('aria-labelledby','productModalTitle');
+ m.setAttribute('aria-hidden','false');
+
  document.querySelector('#overlay').classList.add('open');
  m.classList.add('open');
  document.body.classList.add('lock');
+
+ requestAnimationFrame(()=>{
+  const firstFocusable=m.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+  if(firstFocusable instanceof HTMLElement){
+   firstFocusable.focus({preventScroll:true});
+  }
+ });
 }
 
 function setModalImage(index){
@@ -636,7 +752,39 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelector('#overlay').onclick=closeAll;
 
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeAll();
+  const modal=document.querySelector('#productModal');
+
+  if(e.key==='Escape'){
+   closeAll();
+   return;
+  }
+
+  if(
+   e.key!=='Tab' ||
+   !modal.classList.contains('open')
+  ){
+   return;
+  }
+
+  const focusable=[...modal.querySelectorAll(
+   'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+  )].filter(el=>!el.hasAttribute('disabled') && el.getAttribute('aria-hidden')!=='true');
+
+  if(!focusable.length){
+   e.preventDefault();
+   return;
+  }
+
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+
+  if(e.shiftKey && document.activeElement===first){
+   e.preventDefault();
+   last.focus();
+  }else if(!e.shiftKey && document.activeElement===last){
+   e.preventDefault();
+   first.focus();
+  }
  });
 
  document.querySelector('#news').onsubmit=e=>{

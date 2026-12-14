@@ -2,9 +2,17 @@
   "use strict";
 
   const config = window.MORZEA_CONFIG?.agent || {};
+  const supabaseConfig = window.MORZEA_CONFIG?.supabase || {};
   const endpoint = String(config.endpoint || "");
-  const allowedEndpoint =
+
+  const legacyEndpoint =
     /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/chat$/.test(endpoint);
+
+  const conciergeEndpoint =
+    /^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/morzea-concierge$/.test(endpoint);
+
+  const allowedEndpoint =
+    legacyEndpoint || conciergeEndpoint;
 
   if (config.enabled === false || !allowedEndpoint) {
     console.info("[MORZÉA Agent] Backend is not configured.");
@@ -19,8 +27,8 @@
       aria-expanded="false">
       <span class="morzea-ai__mark">M</span>
       <span class="morzea-ai__launcher-copy">
-        <b>MORZÉA CONCIERGE</b>
-        <small>Ritual · Origin · Products</small>
+        <b data-agent="launcher-title">MORZÉA CONCIERGE</b>
+        <small data-agent="launcher-sub">Ritual · Origin · Products</small>
       </span>
       <span class="morzea-ai__status" aria-hidden="true"></span>
     </button>
@@ -33,11 +41,11 @@
 
       <header class="morzea-ai__head">
         <div>
-          <span class="morzea-ai__eyebrow">
+          <span class="morzea-ai__eyebrow" data-agent="eyebrow">
             MORZÉA / INTELLIGENT CONCIERGE
           </span>
           <h2 id="morzea-agent-title">MORZÉA</h2>
-          <p>Origin. Ritual. Product knowledge.</p>
+          <p data-agent="head-sub">Origin. Ritual. Product knowledge.</p>
         </div>
         <button class="morzea-ai__close" type="button"
           aria-label="إغلاق المساعد">×</button>
@@ -67,8 +75,8 @@
         </button>
       </form>
 
-      <p class="morzea-ai__privacy">
-        معلومات المنتجات إرشادية ولا تمثل تشخيصاً أو نصيحة طبية.
+      <p class="morzea-ai__privacy" data-agent="privacy">
+        Product information is general cosmetic guidance and is not medical advice.
       </p>
     </section>
   `;
@@ -102,8 +110,16 @@
   function text() {
     return isArabic()
       ? {
+          launcherTitle: "كونسيرج MORZÉA",
+          launcherSub: "الطقس · المنشأ · المنتجات",
+          eyebrow: "MORZÉA / الكونسيرج الذكي",
+          headSub: "المنشأ. الطقس. معرفة المنتجات.",
+          privacy:
+            "معلومات المنتجات إرشاد تجميلي عام ولا تمثل تشخيصاً أو نصيحة طبية.",
+          closeLabel: "إغلاق المساعد",
+          sendLabel: "إرسال",
           welcome:
-            "مرحباً بك في MORZÉA. اسألني عن زيت الأركان أو الصابون البلدي أو الليفة المغربية الفاخرة.",
+            "مرحباً بك في MORZÉA. اسألني عن زيت الأرجان أو الصابون البلدي أو الليفة المغربية.",
           error:
             "تعذر الوصول إلى المساعد مؤقتاً. يرجى المحاولة مرة أخرى.",
           timeout:
@@ -117,8 +133,16 @@
           ]
         }
       : {
+          launcherTitle: "MORZÉA CONCIERGE",
+          launcherSub: "Ritual · Origin · Products",
+          eyebrow: "MORZÉA / INTELLIGENT CONCIERGE",
+          headSub: "Origin. Ritual. Product knowledge.",
+          privacy:
+            "Product information is general cosmetic guidance and is not medical advice.",
+          closeLabel: "Close concierge",
+          sendLabel: "Send",
           welcome:
-            "Welcome to MORZÉA. Ask about argan oil, Moroccan black soap, or the luxury Kessa.",
+            "Welcome to MORZÉA. Ask about argan oil, Moroccan black soap, or the Kessa.",
           error:
             "The concierge is temporarily unavailable. Please try again.",
           timeout:
@@ -139,9 +163,14 @@
   }
 
   function addMessage(role, value, save = true) {
-    const item = document.createElement("div");
+    const item = document.createElement("article");
     item.className = `morzea-ai__message morzea-ai__message--${role}`;
-    item.textContent = value;
+
+    const bubble = document.createElement("div");
+    bubble.className = "morzea-ai__bubble";
+    bubble.textContent = value;
+    item.appendChild(bubble);
+
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
 
@@ -155,7 +184,24 @@
 
   function refreshLanguage() {
     const content = text();
+
     input.placeholder = content.placeholder;
+    input.setAttribute("aria-label", content.placeholder);
+    launcher.setAttribute("aria-label", content.launcherTitle);
+    closeButton.setAttribute("aria-label", content.closeLabel);
+    send.setAttribute("aria-label", content.sendLabel);
+
+    root.querySelector('[data-agent="launcher-title"]').textContent =
+      content.launcherTitle;
+    root.querySelector('[data-agent="launcher-sub"]').textContent =
+      content.launcherSub;
+    root.querySelector('[data-agent="eyebrow"]').textContent =
+      content.eyebrow;
+    root.querySelector('[data-agent="head-sub"]').textContent =
+      content.headSub;
+    root.querySelector('[data-agent="privacy"]').textContent =
+      content.privacy;
+
     root.dir = isArabic() ? "rtl" : "ltr";
     quick.replaceChildren();
 
@@ -187,38 +233,204 @@
     launcher.focus();
   }
 
+  async function waitForSupabase(timeoutMs = 10000) {
+    if (window.MORZEA_SUPABASE?.ready) {
+      return true;
+    }
+
+    return new Promise(resolve => {
+      let settled = false;
+
+      const finish = value => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(value);
+      };
+
+      const timer = setTimeout(
+        () => finish(false),
+        timeoutMs
+      );
+
+      window.addEventListener(
+        "morzea:supabase-ready",
+        () => finish(true),
+        { once: true }
+      );
+    });
+  }
+
   async function requestReply(message, attempt = 0) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
-        signal: controller.signal
-      });
+      let headers = {
+        "Content-Type": "application/json"
+      };
 
-      if (response.status >= 500 && attempt === 0) {
-        await new Promise(resolve => setTimeout(resolve, 900));
-        return requestReply(message, 1);
+      let body = {
+        message
+      };
+
+      if (conciergeEndpoint) {
+        const ready =
+          await waitForSupabase();
+
+        if (!ready) {
+          throw new Error(
+            "Supabase authentication is not ready."
+          );
+        }
+
+        const token =
+          await window.MORZEA_SUPABASE
+            .getAccessToken();
+
+        const publishableKey =
+          String(
+            supabaseConfig.publishableKey ||
+            ""
+          );
+
+        if (
+          !token ||
+          !publishableKey.startsWith(
+            "sb_publishable_"
+          )
+        ) {
+          throw new Error(
+            "Supabase client authentication is incomplete."
+          );
+        }
+
+        headers = {
+          "Content-Type":
+            "application/json",
+          "Authorization":
+            `Bearer ${token}`,
+          "apikey":
+            publishableKey
+        };
+
+        const requestHistory =
+          history
+            .slice(0, -1)
+            .slice(
+              -Number(
+                config.maxHistoryMessages ||
+                8
+              )
+            )
+            .map(item => ({
+              role:
+                item.role,
+              content:
+                item.text
+            }));
+
+        body = {
+          site:
+            config.siteId ||
+            "morzea-web-v1",
+          message,
+          lang:
+            isArabic()
+              ? "ar"
+              : "en",
+          sessionId:
+            window.MORZEA_SUPABASE
+              ?.sessionId ||
+            window.MORZEA_TELEMETRY
+              ?.sessionId ||
+            "",
+          history:
+            requestHistory,
+          page: {
+            title:
+              document.title,
+            path:
+              location.pathname,
+            url:
+              location.href
+          }
+        };
       }
 
-      const data = await response.json().catch(() => ({}));
+      const response = await fetch(
+        endpoint,
+        {
+          method:
+            "POST",
+          headers,
+          body:
+            JSON.stringify(body),
+          signal:
+            controller.signal
+        }
+      );
+
+      if (
+        response.status >= 500 &&
+        attempt === 0
+      ) {
+        await new Promise(
+          resolve =>
+            setTimeout(
+              resolve,
+              900
+            )
+        );
+
+        return requestReply(
+          message,
+          1
+        );
+      }
+
+      const data =
+        await response
+          .json()
+          .catch(
+            () => ({})
+          );
 
       if (!response.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
+        throw new Error(
+          data.error ||
+          `HTTP ${response.status}`
+        );
       }
 
-      if (!data.reply || typeof data.reply !== "string") {
-        throw new Error("Empty response");
+      const answer =
+        conciergeEndpoint
+          ? data.answer
+          : data.reply;
+
+      if (
+        typeof answer !==
+          "string" ||
+        !answer.trim()
+      ) {
+        throw new Error(
+          "Empty response"
+        );
       }
 
-      return data.reply.trim();
+      return answer.trim();
     } catch (error) {
-      if (error.name === "AbortError" && attempt === 0) {
-        return requestReply(message, 1);
+      if (
+        error.name ===
+          "AbortError" &&
+        attempt === 0
+      ) {
+        return requestReply(
+          message,
+          1
+        );
       }
+
       throw error;
     } finally {
       clearTimeout(timer);

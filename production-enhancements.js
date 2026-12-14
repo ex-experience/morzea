@@ -32,6 +32,11 @@
     link.rel = "noopener noreferrer";
   });
 
+  document.querySelectorAll('a[aria-disabled="true"]').forEach(link => {
+    link.addEventListener("click", event => event.preventDefault());
+    link.setAttribute("tabindex", "-1");
+  });
+
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );

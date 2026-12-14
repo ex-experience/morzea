@@ -4,7 +4,8 @@ on:
   pull_request:
   push:
     branches:
-      - agent/production-ready
+      - main
+      - "agent/**"
 
 permissions:
   contents: read
@@ -20,8 +21,43 @@ jobs:
         with:
           python-version: "3.x"
 
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
+
       - name: Validate local assets and required files
-        run: python scripts/validate_site.py
+        run: |
+          python -m py_compile scripts/build_storage_manifest.py scripts/finalize_supabase_cutover.py scripts/preflight_supabase_public.py scripts/validate_fresh_install.py
+          python scripts/validate_site.py
+
+      - name: Verify MORZEA fresh-install isolation
+        run: python scripts/validate_fresh_install.py
+
+      - name: Check JavaScript and Edge Function syntax
+        shell: bash
+        run: |
+          node --check app.js
+          node --check morzea-config.js
+          node --check morzea-agent.js
+          node --check morzea-supabase.js
+          node --check production-enhancements.js
+          deno check supabase/functions/morzea-concierge/index.ts
+
+      - name: Verify production SQL artifacts
+        shell: bash
+        run: |
+          echo "b4af76761933c75f152e4e952af537d8779d9af1d6da46b948c2b1fde7e88f43  supabase/sql/MORZEA-PRODUCTION-INIT-V2.sql" | sha256sum -c -
+          echo "0418615cdb9727a16f729b39af32b34dcc82e4f5431baa5a8c8181e504a6c6b3  supabase/sql/MORZEA-PRODUCTION-HARDENING-V3.sql" | sha256sum -c -
+          echo "8820f4234a6b228394146711119c6968f5c539d6c3ee6d777c16d7ca57d90d1d  supabase/sql/MORZEA-FRESH-INSTALL-V5.sql" | sha256sum -c -
+
+      - name: Verify storage asset manifest
+        shell: bash
+        run: |
+          python scripts/build_storage_manifest.py
+          git diff --exit-code -- supabase/storage/morzea-public-manifest.json
 
       - name: Check for unresolved merge markers
         shell: bash
