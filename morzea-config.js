@@ -74,7 +74,7 @@ window.MORZEA_CONFIG = Object.freeze({
       true,
 
     endpoint:
-      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/chat",
+      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/morzea-concierge",
 
     productionEndpoint:
       "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/morzea-concierge",
