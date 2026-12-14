@@ -115,8 +115,8 @@ status, products = request_json(
 )
 if status == 200 and isinstance(products, list):
     print(f"Active public products: {len(products)}")
-    if len(products) != 3:
-        failures.append("Expected exactly 3 active MORZÉA products")
+    if len(products) != 1:
+        failures.append("Expected exactly 1 active MORZÉA products")
 else:
     print(f"Product public-read probe: HTTP {status}")
     failures.append("Public MORZÉA product read is not ready")
