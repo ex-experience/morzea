@@ -3,8 +3,11 @@ const P={
   num:'01',
   ritual:{en:'SOFTEN',ar:'التليين'},
   name:{en:'Moroccan Black Soap',ar:'الصابون البلدي المغربي'},
-  sub:{en:'Beldi-style black soap ritual · 200 g',ar:'صابون بلدي لطقس الحمّام · 200 غ'},
+  sub:{en:'Beldi-style black soap ritual · 250g / 150g',ar:'صابون بلدي لطقس الحمّام · 250g / 150g'},
   price:110,
+  sizes:['250g','150g'],
+  microLot:true,
+  available:true,
   img:'assets/img/morzea-soap-01.webp',
   fallback:'assets/img/product-soap.jpg',
   images:[
@@ -31,7 +34,8 @@ const P={
   ritual:{en:'REVEAL',ar:'الكشف'},
   name:{en:'Moroccan Kessa',ar:'الليفة المغربية'},
   sub:{en:'Premium exfoliating Kessa · 1 glove',ar:'ليفة كيسا مغربية فاخرة للتقشير · قطعة واحدة'},
-  price:65,
+  price:null,
+  available:false,
   img:'assets/img/morzea-kessa-01.webp',
   fallback:'assets/img/product-kessa.jpg',
   images:[
@@ -58,7 +62,8 @@ const P={
   ritual:{en:'NOURISH',ar:'التغذية'},
   name:{en:'Argan Facial Oil',ar:'زيت الأرجان للوجه'},
   sub:{en:'Facial argan oil · 30 ml',ar:'زيت أرجان للعناية بالبشرة · 30 مل'},
-  price:180,
+  price:null,
+  available:false,
   img:'assets/img/morzea-argan-01.webp',
   fallback:'assets/img/product-argan.jpg',
   images:[
@@ -97,6 +102,9 @@ const T={
   collectionT:'Three products. One reveal.',
   collectionN:'A deliberately narrow launch: preparation, exfoliation and nourishment. Every product earns its place.',
   add:'Add to bag',
+  available:'Available',
+  comingSoon:'Coming soon',
+  size:'Size',
   quick:'Discover',
   ritualK:'The MORZÉA system',
   ritualT:'SOFTEN. REVEAL. NOURISH.',
@@ -186,6 +194,9 @@ const T={
   collectionN:'إطلاق محدود عن قصد: تهيئة وتقشير وتغذية. كل منتج يستحق مكانه.',
   add:'أضف إلى الحقيبة',
   quick:'اكتشف',
+  available:'متوفر',
+  comingSoon:'قريبًا',
+  size:'الحجم',
   ritualK:'نظام MORZÉA',
   ritualT:'تليين. كشف. تغذية.',
   r1:'تهيئة بالدفء والملمس الكثيف للصابون البلدي المغربي.',
@@ -268,6 +279,19 @@ let lang=localStorage.getItem('morzea-lang')||'en',
     modalPreviousFocus=null;
 
 const tr=k=>T[lang][k]||k;
+const selectedSizes={'01':'250g'};
+// Drop outdated cart entries without a size and unavailable products.
+cart=Object.fromEntries(Object.entries(cart).filter(([key,q])=>/^01:(250g|150g)$/.test(key)&&Number.isInteger(q)&&q>0));
+localStorage.setItem('morzea-cart',JSON.stringify(cart));
+function sizePicker(p){
+ if(!p.sizes)return '';
+ return `<label class="catalog-size-label">${tr('size')} <select class="catalog-size-select" aria-label="${tr('size')}" data-size-for="${p.num}" onchange="selectSize('${p.num}',this.value)">${p.sizes.map(s=>`<option value="${s}" ${s===selectedSizes[p.num]?'selected':''}>${s}</option>`).join('')}</select></label>`;
+}
+function selectSize(id,size){
+ if(!P[id]?.sizes?.includes(size))return;
+ selectedSizes[id]=size;
+ document.querySelectorAll(`[data-size-for="${id}"]`).forEach(el=>el.value=size);
+}
 const money=n=>lang==='ar'?`${n} ريال`:`${n} SAR`;
 
 function imageError(el,fallback){
@@ -369,6 +393,8 @@ function renderProducts(){
      <h3 class="name">${p.name[lang]}</h3>
 
      <div class="sub">${p.sub[lang]}</div>
+     <div class="catalog-availability ${p.available?'is-available':'is-coming'}">${p.microLot?'<span class="catalog-micro-lot">MICRO LOT</span> · ':''}${tr(p.available?'available':'comingSoon')}</div>
+     ${sizePicker(p)}
 
      <div class="product-view-tags" aria-hidden="true">
       <span class="product-view-tag">${tr('packshot')}</span>
@@ -377,7 +403,7 @@ function renderProducts(){
      </div>
 
      <div class="meta">
-      <span class="price">${money(p.price)}</span>
+      ${p.available?`<span class="price">${money(p.price)}</span>`:''}
 
       <div class="product-card-actions">
        <button
@@ -386,11 +412,7 @@ function renderProducts(){
         onclick="openProduct('${p.num}',getCardImageIndex('${p.num}'))"
        >${tr('gallery')}</button>
 
-       <button
-        class="small"
-        type="button"
-        onclick="add('${p.num}')"
-       >${tr('add')}</button>
+       ${p.available?`<button class="small" type="button" onclick="add('${p.num}')">${tr('add')}</button>`:''}
       </div>
      </div>
     </div>
@@ -474,7 +496,10 @@ function setProductImage(id,index){
 }
 
 function add(id){
- cart[id]=(cart[id]||0)+1;
+ const p=P[id],size=selectedSizes[id];
+ if(!p?.available||!p.sizes?.includes(size))return;
+ const key=`${id}:${size}`;
+ cart[key]=(cart[key]||0)+1;
  saveCart();
  showToast(tr('added'));
 }
@@ -507,7 +532,9 @@ function renderCart(){
  let sum=0;
 
  body.innerHTML=Object.entries(cart).map(([id,q])=>{
-  const p=P[id];
+  const [code,size]=id.split(':');
+  const p=P[code];
+  if(!p?.available||!p.sizes?.includes(size))return '';
   sum+=p.price*q;
 
   return `
@@ -523,7 +550,7 @@ function renderCart(){
     >
 
     <div>
-     <b>${p.name[lang]}</b>
+     <b>${p.name[lang]} · ${size}</b>
      <div style="font-size:11px;color:var(--muted)">
       ${q} × ${money(p.price)}
      </div>
@@ -644,6 +671,8 @@ function openProduct(id,index=0){
     >${p.name[lang]}</h2>
 
     <p>${p.desc[lang]}</p>
+    <div class="catalog-availability ${p.available?'is-available':'is-coming'}">${p.microLot?'<span class="catalog-micro-lot">MICRO LOT</span> · ':''}${tr(p.available?'available':'comingSoon')}</div>
+    ${sizePicker(p)}
 
     <div class="product-view-tags">
      <span class="product-view-tag">${tr('packshot')}</span>
@@ -652,14 +681,11 @@ function openProduct(id,index=0){
     </div>
 
     <div class="modal-price-line">
-     <span class="price">${money(p.price)}</span>
+     ${p.available?`<span class="price">${money(p.price)}</span>`:''}
      <span>${tr('productViews')}</span>
     </div>
 
-    <button
-     class="btn primary"
-     onclick="add('${id}');closeAll()"
-    >${tr('add')}</button>
+    ${p.available?`<button class="btn primary" onclick="add('${id}');closeAll()">${tr('add')}</button>`:''}
 
     <div class="acc">
      <button>
