@@ -5,12 +5,12 @@ const P={
   name:{en:'Moroccan Black Soap',ar:'الصابون البلدي المغربي'},
   sub:{en:'Beldi-style black soap ritual · 200 g',ar:'صابون بلدي لطقس الحمّام · 200 غ'},
   price:110,
-  img:'assets/img/morzea-soap-01.jpg.png',
+  img:'assets/img/morzea-soap-01.webp',
   fallback:'assets/img/product-soap.jpg',
   images:[
-   'assets/img/morzea-soap-01.jpg.png',
-   'assets/img/morzea-soap-02.jpg.png',
-   'assets/img/morzea-soap-03.jpg.png'
+   'assets/img/morzea-soap-01.webp',
+   'assets/img/morzea-soap-02.webp',
+   'assets/img/morzea-soap-03.webp'
   ],
   accent:'#d10a62',
   desc:{
@@ -32,12 +32,12 @@ const P={
   name:{en:'Moroccan Kessa',ar:'الليفة المغربية'},
   sub:{en:'Premium exfoliating Kessa · 1 glove',ar:'ليفة كيسا مغربية فاخرة للتقشير · قطعة واحدة'},
   price:65,
-  img:'assets/img/morzea-kessa-01.jpg.png',
+  img:'assets/img/morzea-kessa-01.webp',
   fallback:'assets/img/product-kessa.jpg',
   images:[
-   'assets/img/morzea-kessa-01.jpg.png',
-   'assets/img/morzea-kessa-02.jpg.png',
-   'assets/img/morzea-kessa-03.jpg.png'
+   'assets/img/morzea-kessa-01.webp',
+   'assets/img/morzea-kessa-02.webp',
+   'assets/img/morzea-kessa-03.webp'
   ],
   accent:'#e66c1c',
   desc:{
@@ -59,12 +59,12 @@ const P={
   name:{en:'Argan Facial Oil',ar:'زيت الأرجان للوجه'},
   sub:{en:'Facial argan oil · 30 ml',ar:'زيت أرجان للعناية بالبشرة · 30 مل'},
   price:180,
-  img:'assets/img/morzea-argan-01.jpg.png',
+  img:'assets/img/morzea-argan-01.webp',
   fallback:'assets/img/product-argan.jpg',
   images:[
-   'assets/img/morzea-argan-01.jpg.png',
-   'assets/img/morzea-argan-02.jpg.png',
-   'assets/img/morzea-argan-03.jpg.png'
+   'assets/img/morzea-argan-01.webp',
+   'assets/img/morzea-argan-02.webp',
+   'assets/img/morzea-argan-03.webp'
   ],
   accent:'#0c776c',
   desc:{
@@ -313,6 +313,8 @@ function renderProducts(){
     <img
      src="${src}"
      alt="${productAlt(p,index)}"
+     width="1122"
+     height="1402"
      loading="lazy"
      decoding="async"
      onerror="imageError(this,'${p.fallback}')"
@@ -340,6 +342,9 @@ function renderProducts(){
        data-product-main="${p.num}"
        src="${productImage(p,0)}"
        alt="${productAlt(p,0)}"
+       width="1122"
+       height="1402"
+       loading="lazy"
        decoding="async"
        onerror="imageError(this,'${p.fallback}')"
       >
@@ -412,8 +417,10 @@ function renderCollectionEditorial(){
  block.innerHTML=`
   <div class="product-collection-editorial__media">
    <img
-    src="assets/img/morzea-ritual-collection-01.jpg.png"
+    src="assets/img/morzea-ritual-collection-01.webp"
     alt="${lang==='ar'?'مجموعة طقوس MORZÉA الكاملة':'MORZÉA complete Moroccan ritual collection'}"
+    width="1122"
+    height="1402"
     loading="lazy"
     decoding="async"
     onerror="imageError(this,'assets/img/hero-woman.jpg')"
@@ -507,6 +514,10 @@ function renderCart(){
     <img
      src="${p.img}"
      alt="${p.name[lang]}"
+     width="1122"
+     height="1402"
+     loading="lazy"
+     decoding="async"
      onerror="imageError(this,'${p.fallback}')"
     >
 
@@ -564,6 +575,8 @@ function openProduct(id,index=0){
    <img
     src="${src}"
     alt="${productAlt(p,i)}"
+    width="1122"
+    height="1402"
     loading="lazy"
     decoding="async"
     onerror="imageError(this,'${p.fallback}')"
@@ -587,6 +600,9 @@ function openProduct(id,index=0){
       id="productModalMainImage"
       src="${productImage(p,modalImageIndex)}"
       alt="${productAlt(p,modalImageIndex)}"
+      width="1122"
+      height="1402"
+      decoding="async"
       onerror="imageError(this,'${p.fallback}')"
      >
 
