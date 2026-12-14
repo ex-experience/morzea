@@ -409,7 +409,7 @@ async function touchVisitor() {
             location.pathname,
           p_referrer:
             clean(
-              document.referrer,
+              (document.referrer ? new URL(document.referrer).origin : ""),
               1200
             ),
           p_language:
@@ -620,7 +620,7 @@ async function initialize() {
         url:
           location.origin + location.pathname,
         referrer:
-          document.referrer,
+          (document.referrer ? new URL(document.referrer).origin : ""),
         ...campaign()
       }
     );

@@ -24,7 +24,7 @@
   });
 
   document.querySelectorAll("video").forEach(video => {
-    video.preload = "metadata";
+    if (!video.hasAttribute("preload")) video.preload = "metadata";
     video.playsInline = true;
   });
 

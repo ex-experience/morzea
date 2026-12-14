@@ -175,9 +175,11 @@ const T={
   footerTheRitual:'The Ritual',
   footerJournal:'Journal · Coming soon',
   footerCare:'CLIENT CARE',
-  footerShipping:'Shipping · Coming soon',
-  footerReturns:'Returns · Coming soon',
-  footerContact:'Contact · Coming soon',
+  footerShipping:'Shipping',
+  footerReturns:'Returns',
+  footerContact:'Contact',
+  footerPrivacy:'Privacy',
+  footerTerms:'Terms',
   footerCopyright:'© 2026 MORZÉA™',
   footerStatus:'Product claims remain subject to final supplier and regulatory documentation'
  },
@@ -268,9 +270,11 @@ const T={
   footerTheRitual:'الطقس',
   footerJournal:'المجلة · قريبًا',
   footerCare:'خدمة العملاء',
-  footerShipping:'الشحن · قريبًا',
-  footerReturns:'الاسترجاع · قريبًا',
-  footerContact:'التواصل · قريبًا',
+  footerShipping:'الشحن',
+  footerReturns:'الاسترجاع',
+  footerContact:'خدمة العملاء',
+  footerPrivacy:'الخصوصية',
+  footerTerms:'الشروط',
   footerCopyright:'© 2026 MORZÉA™',
   footerStatus:'تظل ادعاءات المنتجات خاضعة للتوثيق النهائي من المورد والجهات التنظيمية'
  }
@@ -362,7 +366,7 @@ function renderProducts(){
       type="button"
       class="product-main-stage"
       onclick="openProduct('${p.num}',getCardImageIndex('${p.num}'))"
-      aria-label="${tr('gallery')}: ${p.name[lang]}"
+      aria-label="${p.num} 01 / 03 · ${tr('gallery')}: ${p.name[lang]}"
      >
       <span class="num">${p.num}</span>
 
@@ -532,6 +536,7 @@ window.MORZEA_CART={
 function renderCart(){
  const c=Object.values(cart).reduce((a,b)=>a+b,0);
  document.querySelectorAll('.count').forEach(e=>e.textContent=c);
+ document.querySelectorAll('[data-cart]').forEach(e=>e.setAttribute('aria-label',c+' '+(lang==='ar'?'منتجات في السلة':'items in shopping bag')));
 
  const body=document.querySelector('#cartBody'),
        tot=document.querySelector('#subtotal');

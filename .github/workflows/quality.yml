@@ -44,6 +44,7 @@ jobs:
           node --check morzea-agent.js
           node --check morzea-supabase.js
           node --check morzea-customers.js
+          node --check morzea-v10.js
           node scripts/test-customers.cjs
           node --check production-enhancements.js
           deno check supabase/functions/morzea-concierge/index.ts

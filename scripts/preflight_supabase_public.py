@@ -28,6 +28,8 @@ EXPECTED_TABLES = [
     "morzea_customer_carts",
     "morzea_customer_preferences",
     "morzea_customer_waitlist",
+    "morzea_customer_requests",
+    "morzea_loyalty_ledger",
 ]
 
 
