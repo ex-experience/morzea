@@ -6,3 +6,7 @@ supabase/functions/.env
 
 # Local Supabase state
 supabase/.temp/
+
+# Python validation caches
+__pycache__/
+*.pyc

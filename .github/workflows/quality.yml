@@ -29,7 +29,9 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
 
       - name: Validate local assets and required files
-        run: python scripts/validate_site.py
+        run: |
+          python -m py_compile scripts/build_storage_manifest.py scripts/finalize_supabase_cutover.py
+          python scripts/validate_site.py
 
       - name: Check JavaScript and Edge Function syntax
         shell: bash
