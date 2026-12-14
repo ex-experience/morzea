@@ -90,7 +90,7 @@ def main() -> None:
 
     manifest = {
         "schema_version": 1,
-        "project_ref": "lcvogrhjvsayeztofspp",
+        "project_ref": "uqvmmthvnllgllkyqguy",
         "bucket": "morzea-public",
         "strategy": (
             "Upload identical bytes first; verify SHA-256; only then switch site URLs. "

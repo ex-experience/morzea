@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "morzea-config.js"
 INDEX = ROOT / "index.html"
 
-PROJECT_REF = "lcvogrhjvsayeztofspp"
+PROJECT_REF = "uqvmmthvnllgllkyqguy"
 PROJECT_URL = f"https://{PROJECT_REF}.supabase.co"
 LEGACY_ENDPOINT = f"{PROJECT_URL}/functions/v1/chat"
 PRODUCTION_ENDPOINT = f"{PROJECT_URL}/functions/v1/morzea-concierge"

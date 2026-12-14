@@ -55,7 +55,7 @@ window.MORZEA_CONFIG = Object.freeze({
   supabase: {
 
     url:
-      "https://lcvogrhjvsayeztofspp.supabase.co",
+      "https://uqvmmthvnllgllkyqguy.supabase.co",
 
     publishableKey:
       "PASTE_SUPABASE_PUBLISHABLE_KEY"
@@ -74,10 +74,10 @@ window.MORZEA_CONFIG = Object.freeze({
       true,
 
     endpoint:
-      "https://lcvogrhjvsayeztofspp.supabase.co/functions/v1/chat",
+      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/chat",
 
     productionEndpoint:
-      "https://lcvogrhjvsayeztofspp.supabase.co/functions/v1/morzea-concierge",
+      "https://uqvmmthvnllgllkyqguy.supabase.co/functions/v1/morzea-concierge",
 
     siteId:
       "morzea-web-v1",
