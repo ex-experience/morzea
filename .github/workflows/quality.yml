@@ -21,6 +21,10 @@ jobs:
         with:
           python-version: "3.x"
 
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Validate local assets and required files
         run: python scripts/validate_site.py
 
@@ -32,7 +36,7 @@ jobs:
           node --check morzea-agent.js
           node --check morzea-supabase.js
           node --check production-enhancements.js
-          node --experimental-strip-types --check supabase/functions/morzea-concierge/index.ts
+          deno check supabase/functions/morzea-concierge/index.ts
 
       - name: Verify production SQL archive
         shell: bash
