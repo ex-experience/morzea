@@ -1,51 +1,38 @@
--- MORZÉA V6 — AHAD -> MORZÉA full application reset
--- TARGET PROJECT: uqvmmthvnllgllkyqguy
--- DESTRUCTIVE: removes all user application objects in public schema.
--- PRESERVES Supabase-managed schemas such as auth, storage, extensions,
--- realtime, vault, graphql, supabase_functions, and migration history.
---
--- IMPORTANT:
--- Storage binary objects and Auth users are NOT deleted here because
--- those should be removed through Supabase Storage/Auth admin APIs to
--- avoid orphaned files or invalid auth state.
-
+-- MORZEA V6: intentionally guarded destructive reset.
+-- TARGET: uqvmmthvnllgllkyqguy. Verify restorable backup and dependencies.
+-- Uncomment the SET LOCAL statement only after independent verification.
 begin;
-
--- Remove any prior MORZÉA application-only schema so this is a clean install.
+-- set local morzea.reset_confirmation = 'uqvmmthvnllgllkyqguy:BACKUP_VERIFIED:AHAD_RESET';
+do $guard$
+begin
+ if current_setting('morzea.reset_confirmation',true) is distinct from 'uqvmmthvnllgllkyqguy:BACKUP_VERIFIED:AHAD_RESET' then
+  raise exception 'Reset blocked: verify backup and target first';
+ end if;
+ if exists (select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','p','v','m','f') and left(c.relname,7)<>'morzea_' and c.relname not in ('conversation_members','conversations','likes','messages','moments','profiles','reports','room_members','rooms','serious_intents')) then
+  raise exception 'Reset blocked: unexpected legacy objects';
+ end if;
+ if exists (select 1 from pg_extension e join pg_namespace n on n.oid=e.extnamespace where n.nspname in ('public','morzea')) then
+  raise exception 'Reset blocked: extension dependency requires review';
+ end if;
+end;
+$guard$;
 drop schema if exists morzea cascade;
-
--- Remove AHAD / legacy application objects from the exposed public schema.
 drop schema if exists public cascade;
-
--- Recreate the Supabase application schema with the expected ownership/grants.
 create schema public authorization postgres;
-
-comment on schema public is 'standard public schema';
-
 grant usage on schema public to postgres, anon, authenticated, service_role;
 grant create on schema public to postgres, service_role;
-grant all on schema public to postgres;
+alter default privileges for role postgres in schema public grant all on tables to service_role;
+alter default privileges for role postgres in schema public grant all on sequences to service_role;
+alter default privileges for role postgres in schema public grant execute on functions to service_role;
+-- MORZÉA Fresh Install V5 — safe co-existence install for the confirmed project uqvmmthvnllgllkyqguy
+-- Generated from the reviewed core schema + seed migrations.
+-- This file does NOT alter the website's visual HTML/CSS.
+-- It creates the Supabase backend foundation only.
 
--- Keep future objects manageable by Supabase roles.
-alter default privileges for role postgres in schema public
-  grant all on tables to postgres, service_role;
-alter default privileges for role postgres in schema public
-  grant all on sequences to postgres, service_role;
-alter default privileges for role postgres in schema public
-  grant all on functions to postgres, service_role;
-
-commit;
-
--- ============================================================
--- MORZÉA fresh backend install starts below.
--- ============================================================
-
-[Reading 524 lines from start (total: 524 lines, 0 remaining)]
-
--- MORZÉA backend foundation
+-- MORZÉA Production Core
 -- Supabase/Postgres schema, RLS and Storage buckets.
 
-begin;
+
 
 create extension if not exists pgcrypto;
 
@@ -464,14 +451,14 @@ revoke execute on function public.morzea_set_updated_at() from public, anon, aut
 revoke execute on function public.morzea_touch_visitor(text,text,text,text,text,text,text,text,text,text,text,jsonb,text) from public, anon;
 grant execute on function public.morzea_touch_visitor(text,text,text,text,text,text,text,text,text,text,text,jsonb,text) to authenticated;
 
-commit;
+
 
 
 -- ============================================================
 -- MORZÉA PRODUCTION SEED
 -- ============================================================
 
-begin;
+
 
 insert into public.morzea_site_config(key, value, is_public)
 values
@@ -560,46 +547,14 @@ values ('2026-08-30', jsonb_build_object(
 ), 'published', now())
 on conflict(version) do update set payload=excluded.payload,status='published',published_at=excluded.published_at;
 
+
+
+do $verify$
+begin
+ if (select count(*) from pg_tables where schemaname='public' and left(tablename,7)='morzea_') <> 14 then raise exception 'Expected 14 MORZEA tables'; end if;
+ if exists(select 1 from pg_tables where schemaname='public' and left(tablename,7)='morzea_' and not rowsecurity) then raise exception 'Missing RLS'; end if;
+ if (select count(*) from public.morzea_products where status='active') <> 3 then raise exception 'Expected 3 active products'; end if;
+ if (select count(*) from storage.buckets where id in ('morzea-public','morzea-brand-private','morzea-evidence')) <> 3 then raise exception 'Expected 3 storage buckets'; end if;
+end;
+$verify$;
 commit;
-
-[executed on device: JIMAM (5775ec69-d581-4cca-b631-b4477a0c43b7)]
-
--- ============================================================
--- POST-INSTALL VERIFICATION
--- ============================================================
-
--- Should return only MORZÉA application tables in public.
-select
-  table_name
-from information_schema.tables
-where table_schema = 'public'
-  and table_type = 'BASE TABLE'
-order by table_name;
-
--- Should return zero rows.
-select
-  table_name as unexpected_non_morzea_table
-from information_schema.tables
-where table_schema = 'public'
-  and table_type = 'BASE TABLE'
-  and table_name not like 'morzea_%'
-order by table_name;
-
--- Should return three active products.
-select
-  code,
-  name_en,
-  name_ar,
-  price_sar,
-  status
-from public.morzea_products
-order by sort_order;
-
--- Should return the three MORZÉA buckets (legacy buckets may still require
--- Storage Admin API cleanup if they contain binary objects).
-select
-  id,
-  public
-from storage.buckets
-where id like 'morzea-%'
-order by id;
