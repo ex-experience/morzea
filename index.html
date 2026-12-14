@@ -182,9 +182,7 @@
     "inLanguage": ["en", "ar"]
   }
   </script>
-<!-- MORZEA-AI-HEAD -->
-<link rel="stylesheet" href="./chat-widget.css">
-<!-- /MORZEA-AI-HEAD -->
+
 </head>
 
 
@@ -564,20 +562,19 @@
 
         <div class="nourish-cinema__hero-copy">
 
-          <div class="nourish-cinema__kicker">
+          <div class="nourish-cinema__kicker" data-t="nourishStep">
             03 / NOURISH
           </div>
 
-          <h2>
+          <h2 data-t="nourishHeroTitle">
             A few drops.
             <br>
             <em>A deliberate finish.</em>
           </h2>
 
-          <p>
-            The final MORZÉA gesture: organic Moroccan argan oil,
-            applied slowly to clean skin as light, texture and contact
-            complete the ritual.
+          <p data-t="nourishHeroP">
+            The final MORZÉA gesture: argan facial oil, applied slowly
+            to clean skin as light, texture and contact complete the ritual.
           </p>
 
         </div>
@@ -606,8 +603,8 @@
           </div>
 
           <figcaption>
-            <span>01 / CONTACT</span>
-            <strong>Oil meets skin.</strong>
+            <span data-t="nourishContactK">01 / CONTACT</span>
+            <strong data-t="nourishContactT">Oil meets skin.</strong>
           </figcaption>
 
         </figure>
@@ -620,38 +617,37 @@
             ✦
           </div>
 
-          <div class="nourish-cinema__kicker">
+          <div class="nourish-cinema__kicker" data-t="nourishFinalTouch">
             THE FINAL TOUCH
           </div>
 
-          <h3>
+          <h3 data-t="nourishManifestoT">
             Nourishment,
             <br>
             <em>made visible.</em>
           </h3>
 
-          <p>
+          <p data-t="nourishManifestoP">
             The closing MORZÉA ritual is designed around a small,
             controlled application of argan oil to clean skin—
-            revealed through authentic texture, golden light and
-            direct contact rather than illustration.
+            expressed through texture, golden light and direct contact.
           </p>
 
           <div class="nourish-cinema__details">
 
             <span>
-              <b>TEXTURE</b>
-              Silken oil
+              <b data-t="nourishTextureK">TEXTURE</b>
+              <span data-t="nourishTextureV">Silken oil</span>
             </span>
 
             <span>
-              <b>RITUAL</b>
-              2–4 drops
+              <b data-t="nourishRitualK">RITUAL</b>
+              <span data-t="nourishRitualV">2–4 drops</span>
             </span>
 
             <span>
-              <b>FINISH</b>
-              Soft luminosity
+              <b data-t="nourishFinishK">FINISH</b>
+              <span data-t="nourishFinishV">Soft luminosity</span>
             </span>
 
           </div>
@@ -660,7 +656,7 @@
             class="nourish-cinema__cta"
             href="#shop"
           >
-            DISCOVER ARGAN OIL
+            <span data-t="nourishCTA">DISCOVER ARGAN OIL</span>
             <span aria-hidden="true">→</span>
           </a>
 
@@ -686,8 +682,8 @@
           </div>
 
           <figcaption>
-            <span>02 / RITUAL</span>
-            <strong>The measured gesture.</strong>
+            <span data-t="nourishRitualFrameK">02 / RITUAL</span>
+            <strong data-t="nourishRitualFrameT">The measured gesture.</strong>
           </figcaption>
 
         </figure>
@@ -699,7 +695,7 @@
 
             <img
               src="assets/img/morzea-nourish-product.jpg"
-              alt="Model holding MORZÉA organic argan oil"
+              alt="Model holding MORZÉA argan facial oil"
               loading="lazy"
               decoding="async"
             >
@@ -707,8 +703,8 @@
           </div>
 
           <figcaption>
-            <span>03 / OBJECT</span>
-            <strong>MORZÉA Organic Argan Oil.</strong>
+            <span data-t="nourishObjectK">03 / OBJECT</span>
+            <strong data-t="nourishObjectT">MORZÉA Argan Facial Oil.</strong>
           </figcaption>
 
         </figure>
@@ -725,15 +721,15 @@
           ◇
         </div>
 
-        <p>
-          PURE ORIGIN · CONTROLLED APPLICATION · DELIBERATE FINISH
+        <p data-t="nourishClosing">
+          DOCUMENTED ORIGIN · CONTROLLED APPLICATION · DELIBERATE FINISH
         </p>
 
         <a
           href="#shop"
           class="nourish-cinema__closing-button"
         >
-          DISCOVER ARGAN OIL
+          <span data-t="nourishCTA">DISCOVER ARGAN OIL</span>
         </a>
 
       </div>
@@ -921,7 +917,7 @@
 
     <div class="container">
 
-      <div class="kicker">
+      <div class="kicker" data-t="privateList">
         PRIVATE LIST
       </div>
 
@@ -979,7 +975,7 @@
             MORZÉA
           </div>
 
-          <p>
+          <p data-t="footerAbout">
             A Saudi-founded beauty house rooted in Moroccan ritual.
             Beauty is not added. It is revealed.
           </p>
@@ -989,19 +985,19 @@
 
         <div>
 
-          <h4>
+          <h4 data-t="footerRitual">
             RITUAL
           </h4>
 
-          <a href="#shop">
+          <a href="#shop" data-t="footerSoften">
             01 / SOFTEN
           </a>
 
-          <a href="#shop">
+          <a href="#shop" data-t="footerReveal">
             02 / REVEAL
           </a>
 
-          <a href="#shop">
+          <a href="#shop" data-t="footerNourish">
             03 / NOURISH
           </a>
 
@@ -1010,19 +1006,19 @@
 
         <div>
 
-          <h4>
+          <h4 data-t="footerHouse">
             HOUSE
           </h4>
 
-          <a href="#origin">
+          <a href="#origin" data-t="footerOriginPassport">
             Origin Passport
           </a>
 
-          <a href="#ritual">
+          <a href="#ritual" data-t="footerTheRitual">
             The Ritual
           </a>
 
-          <a href="#">
+          <a href="#" data-t="footerJournal" aria-disabled="true">
             Journal
           </a>
 
@@ -1031,19 +1027,19 @@
 
         <div>
 
-          <h4>
+          <h4 data-t="footerCare">
             CLIENT CARE
           </h4>
 
-          <a href="#">
+          <a href="#" data-t="footerShipping" aria-disabled="true">
             Shipping
           </a>
 
-          <a href="#">
+          <a href="#" data-t="footerReturns" aria-disabled="true">
             Returns
           </a>
 
-          <a href="#">
+          <a href="#" data-t="footerContact" aria-disabled="true">
             Contact
           </a>
 
@@ -1055,12 +1051,12 @@
 
       <div class="bottom">
 
-        <span>
-          © 2026 MORZÉA™ · Preview V2
+        <span data-t="footerCopyright">
+          © 2026 MORZÉA™
         </span>
 
-        <span>
-          Front-end concept · Claims pending supplier/regulatory validation
+        <span data-t="footerStatus">
+          Product claims remain subject to final supplier and regulatory documentation
         </span>
 
       </div>
@@ -1262,7 +1258,7 @@
 
 
   <!-- =========================================================
-       MORZÉA CORE + FIREBASE + AI
+       MORZÉA CORE + TELEMETRY + AI
        Loaded last to preserve all existing page behavior
        ========================================================= -->
 
@@ -1272,45 +1268,7 @@
   <script type="module" src="morzea-agent.js?v=2"></script>
 
   <script src="./production-enhancements.js" defer></script>
-<!-- MORZEA-AI-BODY -->
-<button id="morzea-chat-launcher" type="button"
-        aria-haspopup="dialog"
-        aria-controls="morzea-chat-dialog">
-  مساعد المنتجات
-</button>
 
-<dialog id="morzea-chat-dialog"
-        aria-labelledby="morzea-chat-title"
-        dir="rtl">
-  <section class="morzea-chat">
-    <header class="morzea-chat__header">
-      <strong id="morzea-chat-title">مساعد MORZÉA</strong>
-      <button id="morzea-chat-close"
-              class="morzea-chat__close"
-              type="button"
-              aria-label="إغلاق">×</button>
-    </header>
-
-    <div id="morzea-chat-log"
-         role="log"
-         aria-live="polite"
-         aria-relevant="additions"></div>
-
-    <form id="morzea-chat-form">
-      <label for="morzea-chat-input" hidden>اكتب رسالتك</label>
-      <input id="morzea-chat-input"
-             maxlength="1000"
-             autocomplete="off"
-             required
-             placeholder="اسأل عن منتجاتنا">
-      <button id="morzea-chat-submit" type="submit">إرسال</button>
-    </form>
-  </section>
-</dialog>
-
-<script src="./chat-config.js"></script>
-<script src="./chat-widget.js" defer></script>
-<!-- /MORZEA-AI-BODY -->
 </body>
 
 </html>

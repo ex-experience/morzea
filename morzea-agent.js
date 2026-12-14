@@ -19,8 +19,8 @@
       aria-expanded="false">
       <span class="morzea-ai__mark">M</span>
       <span class="morzea-ai__launcher-copy">
-        <b>MORZÉA CONCIERGE</b>
-        <small>Ritual · Origin · Products</small>
+        <b data-agent="launcher-title">MORZÉA CONCIERGE</b>
+        <small data-agent="launcher-sub">Ritual · Origin · Products</small>
       </span>
       <span class="morzea-ai__status" aria-hidden="true"></span>
     </button>
@@ -33,11 +33,11 @@
 
       <header class="morzea-ai__head">
         <div>
-          <span class="morzea-ai__eyebrow">
+          <span class="morzea-ai__eyebrow" data-agent="eyebrow">
             MORZÉA / INTELLIGENT CONCIERGE
           </span>
           <h2 id="morzea-agent-title">MORZÉA</h2>
-          <p>Origin. Ritual. Product knowledge.</p>
+          <p data-agent="head-sub">Origin. Ritual. Product knowledge.</p>
         </div>
         <button class="morzea-ai__close" type="button"
           aria-label="إغلاق المساعد">×</button>
@@ -67,8 +67,8 @@
         </button>
       </form>
 
-      <p class="morzea-ai__privacy">
-        معلومات المنتجات إرشادية ولا تمثل تشخيصاً أو نصيحة طبية.
+      <p class="morzea-ai__privacy" data-agent="privacy">
+        Product information is general cosmetic guidance and is not medical advice.
       </p>
     </section>
   `;
@@ -102,8 +102,16 @@
   function text() {
     return isArabic()
       ? {
+          launcherTitle: "كونسيرج MORZÉA",
+          launcherSub: "الطقس · المنشأ · المنتجات",
+          eyebrow: "MORZÉA / الكونسيرج الذكي",
+          headSub: "المنشأ. الطقس. معرفة المنتجات.",
+          privacy:
+            "معلومات المنتجات إرشاد تجميلي عام ولا تمثل تشخيصاً أو نصيحة طبية.",
+          closeLabel: "إغلاق المساعد",
+          sendLabel: "إرسال",
           welcome:
-            "مرحباً بك في MORZÉA. اسألني عن زيت الأركان أو الصابون البلدي أو الليفة المغربية الفاخرة.",
+            "مرحباً بك في MORZÉA. اسألني عن زيت الأرجان أو الصابون البلدي أو الليفة المغربية.",
           error:
             "تعذر الوصول إلى المساعد مؤقتاً. يرجى المحاولة مرة أخرى.",
           timeout:
@@ -117,8 +125,16 @@
           ]
         }
       : {
+          launcherTitle: "MORZÉA CONCIERGE",
+          launcherSub: "Ritual · Origin · Products",
+          eyebrow: "MORZÉA / INTELLIGENT CONCIERGE",
+          headSub: "Origin. Ritual. Product knowledge.",
+          privacy:
+            "Product information is general cosmetic guidance and is not medical advice.",
+          closeLabel: "Close concierge",
+          sendLabel: "Send",
           welcome:
-            "Welcome to MORZÉA. Ask about argan oil, Moroccan black soap, or the luxury Kessa.",
+            "Welcome to MORZÉA. Ask about argan oil, Moroccan black soap, or the Kessa.",
           error:
             "The concierge is temporarily unavailable. Please try again.",
           timeout:
@@ -139,9 +155,14 @@
   }
 
   function addMessage(role, value, save = true) {
-    const item = document.createElement("div");
+    const item = document.createElement("article");
     item.className = `morzea-ai__message morzea-ai__message--${role}`;
-    item.textContent = value;
+
+    const bubble = document.createElement("div");
+    bubble.className = "morzea-ai__bubble";
+    bubble.textContent = value;
+    item.appendChild(bubble);
+
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
 
@@ -155,7 +176,24 @@
 
   function refreshLanguage() {
     const content = text();
+
     input.placeholder = content.placeholder;
+    input.setAttribute("aria-label", content.placeholder);
+    launcher.setAttribute("aria-label", content.launcherTitle);
+    closeButton.setAttribute("aria-label", content.closeLabel);
+    send.setAttribute("aria-label", content.sendLabel);
+
+    root.querySelector('[data-agent="launcher-title"]').textContent =
+      content.launcherTitle;
+    root.querySelector('[data-agent="launcher-sub"]').textContent =
+      content.launcherSub;
+    root.querySelector('[data-agent="eyebrow"]').textContent =
+      content.eyebrow;
+    root.querySelector('[data-agent="head-sub"]').textContent =
+      content.headSub;
+    root.querySelector('[data-agent="privacy"]').textContent =
+      content.privacy;
+
     root.dir = isArabic() ? "rtl" : "ltr";
     quick.replaceChildren();
 

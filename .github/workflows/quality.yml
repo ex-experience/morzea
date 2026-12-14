@@ -4,7 +4,8 @@ on:
   pull_request:
   push:
     branches:
-      - agent/production-ready
+      - main
+      - "agent/**"
 
 permissions:
   contents: read
@@ -22,6 +23,14 @@ jobs:
 
       - name: Validate local assets and required files
         run: python scripts/validate_site.py
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          node --check app.js
+          node --check morzea-config.js
+          node --check morzea-agent.js
+          node --check production-enhancements.js
 
       - name: Check for unresolved merge markers
         shell: bash
